@@ -1,0 +1,268 @@
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { 
+  Home, 
+  Car, 
+  GraduationCap, 
+  Briefcase, 
+  CheckCircle2, 
+  FileText, 
+  ChevronDown, 
+  ChevronUp, 
+  Percent,
+  Sparkles
+} from 'lucide-react';
+import { loansData } from '../data/loansData';
+import EMICalculator from '../components/EMICalculator';
+import { updateFaqSchema } from '../utils/seo';
+
+export default function LoansPage({
+  t,
+  currentLang,
+  onOpenEnquiry
+}) {
+  const { loanSlug } = useParams();
+  const navigate = useNavigate();
+  const [openFaqIndex, setOpenFaqIndex] = useState(null);
+
+  const currentLoan = loansData.find((l) => l.slug === loanSlug || l.id === loanSlug) || loansData[0];
+
+  const getLoanIcon = (id) => {
+    switch (id) {
+      case 'home-loan': return Home;
+      case 'vehicle-loan': return Car;
+      case 'education-loan': return GraduationCap;
+      case 'business-loan': return Briefcase;
+      default: return Home;
+    }
+  };
+
+  const toggleFaq = (index) => {
+    setOpenFaqIndex(openFaqIndex === index ? null : index);
+  };
+
+  const faqs = currentLang === 'ta' ? currentLoan.faqsTa : currentLoan.faqsEn;
+  const whoCanApply = currentLang === 'ta' ? currentLoan.whoCanApplyTa : currentLoan.whoCanApplyEn;
+  const documents = currentLang === 'ta' ? currentLoan.documentsTa : currentLoan.documentsEn;
+
+  useEffect(() => {
+    updateFaqSchema(faqs);
+  }, [faqs]);
+
+  return (
+    <div className="py-8 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      {/* Header */}
+      <div className="text-center max-w-3xl mx-auto space-y-3">
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>{currentLang === 'ta' ? 'அனைத்து கடன் சேவைகள்' : 'End-to-End Loan Guidance'}</span>
+        </div>
+        <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+          {currentLang === 'ta' ? 'உங்கள் தேவைக்கேற்ற கடன் வழிகாட்டுதல்' : 'Discover Our Loan Portals'}
+        </h1>
+        <p className="text-sm sm:text-base text-slate-600">
+          {t.services.sectionIntro}
+        </p>
+      </div>
+
+      {/* Pill Tabs Selector */}
+      <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-slate-200/80 rounded-2xl max-w-4xl mx-auto">
+        {loansData.map((loan) => {
+          const Icon = getLoanIcon(loan.id);
+          const isSelected = currentLoan.id === loan.id;
+          return (
+            <button
+              key={loan.id}
+              onClick={() => {
+                setOpenFaqIndex(null);
+                navigate(`/loans/${loan.slug}`);
+              }}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
+                isSelected
+                  ? 'bg-slate-900 text-white shadow-md'
+                  : 'text-slate-700 hover:text-slate-950 hover:bg-white/70'
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span>{currentLang === 'ta' ? loan.titleTa : loan.titleEn}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Main Loan Details Container */}
+      <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-xl space-y-12">
+        
+        {/* Loan Intro & Fast Action */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-slate-100 pb-10">
+          <div className="lg:col-span-8 space-y-4">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+              <Percent className="w-3.5 h-3.5" />
+              <span>Indicative Rates: {currentLoan.interestRate}</span>
+            </div>
+            
+            <h2 className="text-2xl sm:text-4xl font-black text-slate-900">
+              {currentLang === 'ta' ? currentLoan.titleTa : currentLoan.titleEn}
+            </h2>
+            <p className="text-sm sm:text-base font-bold text-slate-700">
+              {currentLang === 'ta' ? currentLoan.taglineTa : currentLoan.taglineEn}
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {currentLang === 'ta' ? currentLoan.introTa : currentLoan.introEn}
+            </p>
+
+            <div className="grid grid-cols-3 gap-3 pt-2 text-xs">
+              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                <span className="text-slate-400 block text-[10px] font-bold uppercase">Max Tenure</span>
+                <span className="font-black text-slate-900 text-sm">{currentLoan.maxTenure}</span>
+              </div>
+              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                <span className="text-slate-400 block text-[10px] font-bold uppercase">Disbursal</span>
+                <span className="font-black text-emerald-600 text-sm">{currentLoan.maxFunding}</span>
+              </div>
+              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                <span className="text-slate-400 block text-[10px] font-bold uppercase">Advisory Fee</span>
+                <span className="font-black text-blue-600 text-sm">₹0 (Free)</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 bg-gradient-to-br from-blue-50 to-indigo-50/40 p-6 rounded-2xl border border-blue-100 flex flex-col justify-center space-y-3.5 text-center">
+            <h3 className="font-black text-slate-900 text-sm">
+              {currentLang === 'ta' ? 'இந்த கடனுக்கு இலவச ஆலோசனை பெற வேண்டுமா?' : 'Get Free Guidance For This Loan'}
+            </h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              {currentLang === 'ta'
+                ? 'உங்கள் ஆவணங்களை சரிபார்த்து பொருத்தமான வங்கி வாய்ப்புகளைத் தேர்ந்தெடுக்க இலவசமாக வழிகாட்டுகிறோம்.'
+                : 'Get unbiased consulting on eligibility, bank options, and document readiness with ₹0 service charges.'}
+            </p>
+            <button
+              onClick={() => onOpenEnquiry({ loanType: currentLoan.titleEn })}
+              className="w-full py-3 px-4 rounded-xl font-black text-xs bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+            >
+              {t.enquiry.submitBtn}
+            </button>
+            <a
+              href="tel:+918870533017"
+              className="text-xs font-bold text-slate-700 hover:text-blue-600"
+            >
+              {t.hero.callBtn}
+            </a>
+          </div>
+        </div>
+
+        {/* Eligibility & Documents Checklist */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          
+          {/* Eligibility */}
+          <div className="p-6 sm:p-7 rounded-3xl bg-slate-50 border border-slate-200/90 space-y-4">
+            <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+              <span>{currentLang === 'ta' ? 'யார் விண்ணப்பிக்கலாம்? (Who Can Apply)' : 'Who Can Apply'}</span>
+            </h3>
+            <ul className="space-y-3">
+              {whoCanApply.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 flex-shrink-0"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Document Checklist */}
+          <div className="p-6 sm:p-7 rounded-3xl bg-blue-50/40 border border-blue-200/80 space-y-4">
+            <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+              <FileText className="w-5 h-5 text-blue-600" />
+              <span>{currentLang === 'ta' ? 'தேவையான ஆவணங்கள் (Documents Needed)' : 'Documents Needed Checklist'}</span>
+            </h3>
+            <ul className="space-y-2.5">
+              {documents.map((doc, idx) => (
+                <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 leading-relaxed bg-white/90 p-2.5 rounded-xl border border-blue-100 shadow-2xs">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                  <span>{doc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+        </div>
+
+        {/* Integrated EMI Estimator */}
+        <div className="space-y-4">
+          <h3 className="text-xl font-black text-slate-900">
+            {currentLang === 'ta' ? 'கடன் தவணை கணக்கீடு (EMI Estimator)' : 'Loan EMI Estimator'}
+          </h3>
+          
+          <EMICalculator
+            t={t}
+            currentLang={currentLang}
+            initialAmount={currentLoan.defaultAmount}
+            initialRate={currentLoan.defaultRate}
+            initialTenure={currentLoan.defaultTenure}
+            onOpenEnquiry={(data) => onOpenEnquiry({ ...data, loanType: currentLoan.titleEn })}
+          />
+        </div>
+
+        {/* FAQs */}
+        <div className="space-y-4 pt-4 border-t border-slate-100">
+          <h3 className="text-xl font-black text-slate-900">
+            {currentLang === 'ta' ? 'அடிக்கடி கேட்கப்படும் கேள்விகள் (FAQs)' : 'Frequently Asked Questions'}
+          </h3>
+
+          <div className="space-y-3">
+            {faqs.map((faq, index) => {
+              const isOpen = openFaqIndex === index;
+              return (
+                <div
+                  key={index}
+                  className="border border-slate-200 rounded-2xl overflow-hidden transition-all bg-white"
+                >
+                  <button
+                    onClick={() => toggleFaq(index)}
+                    className="w-full p-4 text-left font-bold text-xs sm:text-sm text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors cursor-pointer"
+                  >
+                    <span>{faq.q}</span>
+                    {isOpen ? (
+                      <ChevronUp className="w-4 h-4 text-blue-600 flex-shrink-0 ml-2" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-slate-400 flex-shrink-0 ml-2" />
+                    )}
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Bottom Banner */}
+        <div className="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div>
+            <h4 className="text-xl sm:text-2xl font-black">
+              {currentLang === 'ta' ? 'இந்த கடனுக்கு இலவச வழிகாட்டல் வேண்டுமா?' : 'Ready to Apply with Unbiased Guidance?'}
+            </h4>
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+              {currentLang === 'ta'
+                ? 'உங்கள் தொலைபேசி எண்ணை பதிவிடுங்கள், வி. கென்னடி மகேஷ் உங்களை தொடர்பு கொள்வார்.'
+                : 'Get in touch with V. Kennady Mahesh and team. ₹0 Consultation fee.'}
+            </p>
+          </div>
+
+          <button
+            onClick={() => onOpenEnquiry({ loanType: currentLoan.titleEn })}
+            className="px-6 py-3.5 rounded-full font-black text-xs sm:text-sm bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white shadow-md flex-shrink-0 transition-transform active:scale-95 cursor-pointer"
+          >
+            {t.enquiry.submitBtn}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  );
+}
