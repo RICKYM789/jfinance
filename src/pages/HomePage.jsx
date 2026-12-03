@@ -71,8 +71,8 @@ export default function HomePage({
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               <span>
                 {currentLang === 'ta'
-                  ? '⚡ 100% இலவச கடன் ஆலோசனை மையம் · தூத்துக்குடி மாவட்டம்'
-                  : '⚡ 100% Free Consultation · Thoothukudi\'s Modern Financial Guidance Hub'}
+                  ? '⚡ 100% இலவச கடன் ஆலோசனை மையம் · தமிழ்நாடு'
+                  : '⚡ 100% Free Consultation · TamilNadu\'s Modern Financial Guidance Hub'}
               </span>
             </div>
           </div>
@@ -100,7 +100,7 @@ export default function HomePage({
             <p className="text-slate-600 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
               {currentLang === 'ta'
                 ? 'வீடு, வாகனம், கல்வி மற்றும் தொழில் கடன்களுக்கு குறைந்த வட்டியில் சரியான வங்கியை தேர்ந்தெடுக்க முற்றிலும் இலவசமாக வழிகாட்டுகிறோம்.'
-                : 'Compare 15+ leading banks, get transparent advice, and get your loan approved smoothly with V. Kennady Mahesh in Thoothukudi.'}
+                : 'Compare 15+ leading banks, get transparent advice, and get your loan approved smoothly with V. Kennady Mahesh in TamilNadu.'}
             </p>
 
             {/* CTAs */}
@@ -747,7 +747,7 @@ export default function HomePage({
               </span>
             </div>
             <h2 className="text-3xl font-black text-slate-900 tracking-tight">
-              {currentLang === 'ta' ? 'வாடிக்கையாளர்களின் நற்சான்றுகள்' : 'Real Stories From Thoothukudi Borrowers'}
+              {currentLang === 'ta' ? 'வாடிக்கையாளர்களின் நற்சான்றுகள்' : 'Real Stories From TamilNadu Borrowers'}
             </h2>
           </div>
 

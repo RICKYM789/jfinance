@@ -18,7 +18,7 @@ export const reviewsData = [
     loanType: "Business Loan",
     rating: 5,
     date: "2 months ago",
-    commentEn: "As a woman entrepreneur expanding my small garment manufacturing unit, I had no idea how to organize my GST and bank statements for a loan. J Finance Bench explained the bank requirements clearly, helped prepare the proposal, and followed up patiently. Highly recommended for everyone in Thoothukudi district!",
+    commentEn: "As a woman entrepreneur expanding my small garment manufacturing unit, I had no idea how to organize my GST and bank statements for a loan. J Finance Bench explained the bank requirements clearly, helped prepare the proposal, and followed up patiently. Highly recommended for everyone across TamilNadu!",
     commentTa: "தையல் மற்றும் ஆடை தயாரிப்பு தொழிலை விரிவாக்க கடன் வாங்குவது பற்றி எனக்கு எதுவுமே தெரியாது. வங்கிக்கு தேவையான ஆவணங்களை எப்படி தயார் செய்வது என்று மகேஷ் அண்ணா மிகத் தெளிவாக வழிகாட்டினார். தொழில் தொடங்க நினைப்பவர்களுக்கு ஜே பைனான்ஸ் பெஞ்ச் ஒரு சிறந்த வரப்பிரசாதம்!"
   },
   {

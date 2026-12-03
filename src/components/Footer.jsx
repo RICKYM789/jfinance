@@ -24,8 +24,8 @@ export default function Footer({
             <Logo className="h-16 sm:h-20" lightMode={true} />
             <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm pt-1">
               {currentLang === 'ta'
-                ? 'ஜே பைனான்ஸ் பெஞ்ச் — தூத்துக்குடி மாவட்டத்தில் ஏழை, எளிய மற்றும் நடுத்தர குடும்பங்களுக்கு எவ்வித ஆலோசனைக் கட்டணமும் இன்றி சரியான வங்கி கடன்களை கண்டறிய வழிகாட்டும் முன்னணி நிதி மையம்.'
-                : 'J Finance Bench is Thoothukudi district’s modern financial guidance centre, helping families, traders, and entrepreneurs discover the right bank loan with 100% free consultation.'}
+                ? 'ஜே பைனான்ஸ் பெஞ்ச் — தமிழ்நாட்டில் ஏழை, எளிய மற்றும் நடுத்தர குடும்பங்களுக்கு எவ்வித ஆலோசனைக் கட்டணமும் இன்றி சரியான வங்கி கடன்களை கண்டறிய வழிகாட்டும் முன்னணி நிதி மையம்.'
+                : 'J Finance Bench is TamilNadu’s modern financial guidance centre, helping families, traders, and entrepreneurs discover the right bank loan with 100% free consultation.'}
             </p>
 
             {/* Trust Badges */}

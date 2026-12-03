@@ -36,7 +36,7 @@ export default function AboutPage({
             <h3 className="text-xl font-black text-white">{t.about.leadName}</h3>
             <p className="text-xs font-bold text-amber-400 mt-0.5">{t.about.leadTitle}</p>
             <p className="text-[11px] text-slate-300 mt-1.5">
-              J Finance Bench · Thoothukudi
+              J Finance Bench · TamilNadu
             </p>
 
             <div className="absolute bottom-3 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-bold text-emerald-300">
@@ -180,11 +180,11 @@ export default function AboutPage({
             <Heart className="w-6 h-6" />
           </div>
           <h3 className="font-extrabold text-base text-slate-900">
-            {currentLang === 'ta' ? 'உள்ளூர் மக்களின் நம்பிக்கை' : 'Rooted in Thoothukudi'}
+            {currentLang === 'ta' ? 'உள்ளூர் மக்களின் நம்பிக்கை' : 'Rooted in TamilNadu'}
           </h3>
           <p className="text-xs text-slate-600 leading-relaxed">
             {currentLang === 'ta'
-              ? 'கமானாயக்கன்பட்டி மற்றும் தூத்துக்குடி மாவட்டத்தின் அனைத்து கிராமப்புற மக்களுக்கும் எப்போதும் திறந்திருக்கும் வழிகாட்டல் மையம்.'
+              ? 'கமானாயக்கன்பட்டி மற்றும் தமிழ்நாட்டின் அனைத்து மக்களுக்கும் எப்போதும் திறந்திருக்கும் வழிகாட்டல் மையம்.'
               : 'Conveniently located in Kamanayacken patti with easy reach for families across Kovilpatti, Ettayapuram, and Kayathar.'}
           </p>
         </div>

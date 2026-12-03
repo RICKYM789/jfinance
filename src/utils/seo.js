@@ -58,16 +58,16 @@ export function updatePageSeo({ pathname, lang }) {
   const canonical = `${BASE_URL}${normalizedPath === '/' ? '/' : normalizedPath}`;
 
   let title = isTamil
-    ? 'இலவச கடன் வழிகாட்டுதல் மையம் தூத்துக்குடி | J Finance Bench'
-    : 'Free Loan Guidance in Thoothukudi | J Finance Bench';
+    ? 'இலவச கடன் வழிகாட்டுதல் மையம் தமிழ்நாடு | J Finance Bench'
+    : 'Free Loan Guidance in TamilNadu | J Finance Bench';
   let description = isTamil
-    ? 'ஜே பைனான்ஸ் பெஞ்ச் — திரு. வி. கென்னடி மகேஷ் தலைமையில் தூத்துக்குடி மாவட்டத்தில் 100% இலவச நிதி ஆலோசனை மையம். வீடு, வாகனம், கல்வி மற்றும் தொழில் கடன்களுக்கு கட்டணமில்லா வழிகாட்டுதல்.'
-    : 'J Finance Bench is a 100% free Financial Consulting Agency led by Mr. V. Kennady Mahesh in Thoothukudi. Unbiased guidance for Home, Vehicle, Education, and Business loans.';
+    ? 'ஜே பைனான்ஸ் பெஞ்ச் — திரு. வி. கென்னடி மகேஷ் தலைமையில் தமிழ்நாட்டில் 100% இலவச நிதி ஆலோசனை மையம். வீடு, வாகனம், கல்வி மற்றும் தொழில் கடன்களுக்கு கட்டணமில்லா வழிகாட்டுதல்.'
+    : 'J Finance Bench is a 100% free Financial Consulting Agency led by Mr. V. Kennady Mahesh in TamilNadu. Unbiased guidance for Home, Vehicle, Education, and Business loans.';
 
   if (normalizedPath.startsWith('/loans')) {
     title = isTamil
       ? 'வீடு, வாகன, கல்வி & தொழில் கடன் வழிகாட்டுதல் | J Finance Bench'
-      : 'Loan Portals & Document Checklists | J Finance Bench Thoothukudi';
+      : 'Loan Portals & Document Checklists | J Finance Bench TamilNadu';
     description = isTamil
       ? 'வீட்டுக் கடன், வாகனக் கடன், கல்விக் கடன் மற்றும் தொழில் கடன்களுக்கான தகுதி, தேவையான ஆவணங்கள் மற்றும் இலவச ஆலோசனை.'
       : 'Explore eligibility, document checklists, FAQs, and free guidance for Home, Vehicle, Education, and Business loans at J Finance Bench.';

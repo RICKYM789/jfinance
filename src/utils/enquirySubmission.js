@@ -14,7 +14,7 @@ export function buildWhatsAppEnquiryUrl({
     `Name: ${name || 'Not specified'}`,
     `Mobile: ${mobile ? `+91 ${mobile}` : 'Not specified'}`,
     `Loan Type: ${loanType || 'General Guidance'}`,
-    `Town / Village: ${town || 'Thoothukudi area'}`,
+    `Town / Village: ${town || 'TamilNadu'}`,
     `Expected Amount: ${amount || 'Flexible'}`,
   ];
 

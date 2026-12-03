@@ -205,7 +205,7 @@ export const loansData = [
     interestRate: "9.50% - 14.00%",
     maxTenure: "Up to 10 Years",
     maxFunding: "Working Capital & Term Loans up to ₹5 Crores",
-    introEn: "Power up your business with secured and collateral-free business loans, overdraft facilities, machinery financing, and working capital lines. We assist MSMEs, retailers, manufacturers, and service providers across Thoothukudi district.",
+    introEn: "Power up your business with secured and collateral-free business loans, overdraft facilities, machinery financing, and working capital lines. We assist MSMEs, retailers, manufacturers, and service providers across TamilNadu.",
     introTa: "சொத்து பிணையமில்லாத MSME கடன்கள், புதிய இயந்திரங்கள் வாங்குவதற்கான கடன் மற்றும் தினசரி பணப்புழக்கத்திற்கான மூலதனக் கடன்களை எளிதாகப் பெற நாங்கள் வழிகாட்டுகிறோம்.",
     whoCanApplyEn: [
       "Sole Proprietors, Partnership Firms, and Private Limited Companies.",
