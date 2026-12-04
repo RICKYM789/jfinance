@@ -184,8 +184,8 @@ export default function AboutPage({
           </h3>
           <p className="text-xs text-slate-600 leading-relaxed">
             {currentLang === 'ta'
-              ? 'கமானாயக்கன்பட்டி மற்றும் தமிழ்நாட்டின் அனைத்து மக்களுக்கும் எப்போதும் திறந்திருக்கும் வழிகாட்டல் மையம்.'
-              : 'Conveniently located in Kamanayacken patti with easy reach for families across Kovilpatti, Ettayapuram, and Kayathar.'}
+              ? 'தமிழ்நாடு முழுவதும் உள்ள தனிநபர்கள், குடும்பங்கள் மற்றும் வணிகங்களுக்கு எளிதில் அணுகக்கூடிய மற்றும் நம்பகமான நிதி வழிகாட்டுதலை வழங்குகிறோம்.'
+              : 'Providing accessible and reliable financial guidance to individuals, families, and businesses across Tamil Nadu.'}
           </p>
         </div>
       </div>

@@ -14,7 +14,6 @@ export default function Navbar({
   const navLinks = [
     { to: '/', label: t.nav.home, end: true },
     { to: '/loans', label: t.nav.loans },
-    { to: '/emi-calculator', label: t.nav.calculator },
     { to: '/about', label: t.nav.about },
     { to: '/contact', label: t.nav.contact },
   ];
