@@ -86,6 +86,11 @@ export default function Footer({
             </h4>
             <ul className="space-y-2 text-xs font-medium text-slate-400">
               <li>
+                <Link to="/loans/personal-loan" className="hover:text-white transition-colors">
+                  {t.services.personalLoan.title}
+                </Link>
+              </li>
+              <li>
                 <Link to="/loans/home-loan" className="hover:text-white transition-colors">
                   {t.services.homeLoan.title}
                 </Link>
@@ -103,6 +108,11 @@ export default function Footer({
               <li>
                 <Link to="/loans/business-loan" className="hover:text-white transition-colors">
                   {t.services.businessLoan.title}
+                </Link>
+              </li>
+              <li>
+                <Link to="/loans/loan-against-property" className="hover:text-white transition-colors">
+                  {t.services.loanAgainstProperty.title}
                 </Link>
               </li>
             </ul>

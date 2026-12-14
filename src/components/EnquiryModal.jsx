@@ -32,6 +32,7 @@ function EnquiryModalContent({ onClose, t, currentLang, initialData = {} }) {
     loanType: initialData?.loanType || 'Home Loan',
     town: '',
     amount: initialData?.amount || '',
+    source_of_income: '',
     note: initialData?.note || ''
   });
 
@@ -40,10 +41,12 @@ function EnquiryModalContent({ onClose, t, currentLang, initialData = {} }) {
   const [loading, setLoading] = useState(false);
 
   const loanOptions = [
+    { id: 'Personal Loan', labelEn: 'Personal Loan (தனிநபர் கடன்)', labelTa: 'தனிநபர் கடன் (Personal Loan)' },
     { id: 'Home Loan', labelEn: 'Home Loan (வீட்டுக் கடன்)', labelTa: 'வீட்டுக் கடன் (Home Loan)' },
     { id: 'Vehicle Loan', labelEn: 'Vehicle Loan (வாகனக் கடன்)', labelTa: 'வாகனக் கடன் (Vehicle Loan)' },
     { id: 'Education Loan', labelEn: 'Education Loan (கல்விக் கடன்)', labelTa: 'கல்விக் கடன் (Education Loan)' },
     { id: 'Business Loan', labelEn: 'Business Loan (தொழில் கடன்)', labelTa: 'தொழில் கடன் (Business Loan)' },
+    { id: 'Loan Against Property', labelEn: 'Loan Against Property (சொத்து ஈட்டுக் கடன்)', labelTa: 'சொத்து ஈட்டுக் கடன் (Loan Against Property)' },
     { id: 'Other', labelEn: 'Other Loan Guidance', labelTa: 'இதர கடன் வழிகாட்டுதல்' }
   ];
 
@@ -260,8 +263,32 @@ function EnquiryModalContent({ onClose, t, currentLang, initialData = {} }) {
                   value={formData.amount}
                   onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
                   placeholder={t.enquiry.amountPlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#10275A] bg-slate-50/50"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#064ED0] bg-slate-50/50"
                 />
+              </div>
+
+              {/* Source of Income (Required immediately after Expected Amount) */}
+              <div>
+                <label htmlFor="modal-source-of-income" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  {t.enquiry.sourceOfIncome} *
+                </label>
+                <select
+                  id="modal-source-of-income"
+                  name="source_of_income"
+                  required
+                  value={formData.source_of_income}
+                  onChange={(e) => setFormData({ ...formData, source_of_income: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#064ED0] bg-slate-50/50"
+                >
+                  <option value="" disabled>
+                    {t.enquiry.sourceOfIncomePlaceholder}
+                  </option>
+                  {t.enquiry.incomeOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               {/* Submit Button (Slide 11: Button: Get a free call back) */}

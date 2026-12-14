@@ -2,13 +2,13 @@
 
 @layer theme {
   :root {
-    --font-sans: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Inter', 'Plus Jakarta Sans', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, sans-serif;
     --color-slate-950: #0B132B;
-    --color-brand-navy: #0F172A;
-    --color-brand-blue: #2563EB;
-    --color-brand-indigo: #4F46E5;
-    --color-brand-emerald: #10B981;
-    --color-brand-amber: #F59E0B;
+    --color-brand-navy: #0B132B;
+    --color-brand-blue: #064ED0;
+    --color-brand-cyan: #00B6EC;
+    --color-brand-green: #22BF08;
+    --color-brand-gold: #EFBA24;
   }
 }
 
@@ -16,8 +16,8 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-sans);
-  background-color: #F8FAFC;
-  color: #0F172A;
+  background-color: #FFFFFF;
+  color: #0B132B;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -92,4 +92,49 @@ body {
 
 .animate-glow {
   animation: pulseGlow 4s ease-in-out infinite;
+}
+
+/* Reversible scroll-driven reveal helpers */
+.scroll-reveal {
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal[data-motion="left"] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.scroll-reveal[data-motion="right"] {
+  transform: translate3d(28px, 0, 0);
+}
+
+.scroll-reveal[data-motion="up"] {
+  transform: translate3d(0, 24px, 0);
+}
+
+.scroll-reveal[data-motion="scale"] {
+  transform: scale(0.97);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-glow {
+    animation: none;
+  }
+
+  .scroll-reveal,
+  .scroll-reveal[data-motion="left"],
+  .scroll-reveal[data-motion="right"],
+  .scroll-reveal[data-motion="up"],
+  .scroll-reveal[data-motion="scale"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

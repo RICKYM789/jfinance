@@ -21,24 +21,32 @@ export const translations = {
       bankPartnerPill: "All Leading Banks & NBFCs",
     },
     services: {
-      sectionTitle: "Our Loan Services",
-      sectionIntro: "Whatever your goal, we guide you to the right loan, free of cost.",
+      sectionTitle: "Six Loan Guidance Categories",
+      sectionIntro: "Whatever your goal, we guide you to suitable formal loan options, free of cost.",
       learnMore: "View Details & Checklist",
+      personalLoan: {
+        title: "Personal Loan",
+        desc: "Guidance for household needs, planned expenses, and emergencies.",
+      },
       homeLoan: {
         title: "Home Loan",
-        desc: "Buy, build or renovate your dream home with low interest rates.",
+        desc: "Construction, house/flat purchase, residential plot purchase, renovation & resale.",
       },
       vehicleLoan: {
         title: "Vehicle Loan",
-        desc: "New or used car, commercial vehicle, or bike finance with easy EMIs.",
+        desc: "New & used vehicles, commercial vehicles, tractors, JCB & Poclain machinery.",
       },
       educationLoan: {
         title: "Education Loan",
-        desc: "Fund higher education in India or top universities abroad.",
+        desc: "Guidance for tuition fees and study-related costs in India or abroad.",
       },
       businessLoan: {
         title: "Business Loan",
-        desc: "Working capital, expansion, and machinery loans to grow your enterprise.",
+        desc: "Working capital, equipment/machinery, and business expansion guidance.",
+      },
+      loanAgainstProperty: {
+        title: "Loan Against Property",
+        desc: "Guidance for eligible flats, land, and other acceptable property assets.",
       },
     },
     whyUs: {
@@ -113,6 +121,15 @@ export const translations = {
       townPlaceholder: "e.g. Kamanayacken patti, Kovilpatti, TamilNadu",
       amount: "Expected Loan Amount (₹)",
       amountPlaceholder: "e.g. ₹5,00,000",
+      sourceOfIncome: "Source of Income",
+      sourceOfIncomePlaceholder: "Select source of income",
+      incomeOptions: [
+        { value: "Salaried", label: "Salaried" },
+        { value: "Business", label: "Business" },
+        { value: "Self-employed", label: "Self-employed" },
+        { value: "Daily wages", label: "Daily wages" },
+        { value: "Agriculture & allied activities", label: "Agriculture & allied activities" }
+      ],
       submitBtn: "Get a Free Call Back",
       submitting: "Submitting...",
       whatsappDirect: "Or message us directly on WhatsApp",
@@ -284,24 +301,32 @@ export const translations = {
       bankPartnerPill: "அனைத்து முன்னணி வங்கிகள் & நிதி நிறுவனங்கள்",
     },
     services: {
-      sectionTitle: "எங்கள் கடன் வழிகாட்டுதல் சேவைகள்",
-      sectionIntro: "உங்கள் கனவு எதுவாக இருந்தாலும், சரியான கடனைப் பெற நாங்கள் முற்றிலும் இலவசமாக வழிகாட்டுகிறோம்.",
+      sectionTitle: "ஆறு கடன் வழிகாட்டுதல் பிரிவுகள்",
+      sectionIntro: "உங்கள் தேவை எதுவாக இருந்தாலும், பொருத்தமான வங்கி கடன் வாய்ப்புகளைக் கண்டறிய முற்றிலும் இலவசமாக வழிகாட்டுகிறோம்.",
       learnMore: "விவரங்கள் & ஆவணங்கள்",
+      personalLoan: {
+        title: "தனிநபர் கடன் (Personal Loan)",
+        desc: "குடும்பத் தேவைகள், திட்டமிட்ட செலவுகள் மற்றும் அவசரத் தேவைகளுக்கான வழிகாட்டுதல்.",
+      },
       homeLoan: {
         title: "வீட்டுக் கடன் (Home Loan)",
-        desc: "குறைந்த வட்டியில் வீடு வாங்க, புதிய வீடு கட்ட அல்லது சீரமைக்க சிறந்த வழிகாட்டுதல்.",
+        desc: "வீடு கட்ட, வீடு/பிளாட் வாங்க, வீட்டுமனை வாங்க, புதுப்பிக்க & மறுவிற்பனை வீடுகளுக்கு.",
       },
       vehicleLoan: {
         title: "வாகனக் கடன் (Vehicle Loan)",
-        desc: "கார், பைக் அல்லது வணிக பயன்பாட்டு வாகனங்களுக்கு எளிய தவணையில் கடன் வசதி.",
+        desc: "புதிய & பழைய வாகனங்கள், வணிக வாகனங்கள், டிராக்டர், JCB & Poclain இயந்திரங்கள்.",
       },
       educationLoan: {
         title: "கல்விக் கடன் (Education Loan)",
-        desc: "இந்தியாவிலும் வெளிநாட்டிலும் உயர்கல்வி படிக்க மாணவர்களுக்கான கல்விக் கடன் உதவி.",
+        desc: "உள்நாடு மற்றும் வெளிநாட்டில் கல்விக் கட்டணம் மற்றும் கல்விச் செலவுகளுக்கான வழிகாட்டுதல்.",
       },
       businessLoan: {
         title: "தொழில் கடன் (Business Loan)",
-        desc: "புதிய தொழில் துவங்க, தொழிலை விரிவாக்க மற்றும் இயந்திரங்கள் வாங்க மூலதனக் கடன்.",
+        desc: "நடைமுறை மூலதனம், உபகரணங்கள் மற்றும் தொழில் விரிவாக்கத்திற்கான வழிகாட்டுதல்.",
+      },
+      loanAgainstProperty: {
+        title: "சொத்து ஈட்டுக் கடன் (LAP)",
+        desc: "தகுதியான வீடு, பிளாட், நிலம் மற்றும் சொத்துக்கள் மீதான கடன் வழிகாட்டுதல்.",
       },
     },
     whyUs: {
@@ -376,6 +401,15 @@ export const translations = {
       townPlaceholder: "எ.கா. கமானாயக்கன்பட்டி, கோவில்பட்டி, தமிழ்நாடு",
       amount: "எதிர்பார்க்கும் கடன் தொகை (₹)",
       amountPlaceholder: "எ.கா. ₹5,00,000",
+      sourceOfIncome: "வருமான ஆதாரம்",
+      sourceOfIncomePlaceholder: "வருமான ஆதாரத்தைத் தேர்ந்தெடுக்கவும்",
+      incomeOptions: [
+        { value: "Salaried", label: "மாத சம்பளம் (Salaried)" },
+        { value: "Business", label: "வணிகம் (Business)" },
+        { value: "Self-employed", label: "சுயதொழில் (Self-employed)" },
+        { value: "Daily wages", label: "தினக்கூலி (Daily wages)" },
+        { value: "Agriculture & allied activities", label: "விவசாயம் & சார்ந்த தொழில்கள் (Agriculture & allied activities)" }
+      ],
       submitBtn: "இலவச அழைப்புக்கு கோரிக்கை விடவும்",
       submitting: "அனுப்பப்படுகிறது...",
       whatsappDirect: "அல்லது நேரடியாக வாட்ஸ்அப்பில் பேசவும்",

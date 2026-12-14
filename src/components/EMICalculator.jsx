@@ -309,8 +309,10 @@ export default function EMICalculator({
             <div className="text-3xl sm:text-4xl font-black text-amber-400 my-1 tracking-tight">
               {formatINR(calculation.emi)}
             </div>
-            <span className="text-[11px] text-slate-400">
-              {currentLang === 'ta' ? 'மாதாந்திர உத்தேச தவணை' : 'Estimated monthly payment'}
+            <span className="text-[11px] text-slate-300">
+              {currentLang === 'ta'
+                ? 'மாதாந்திர உத்தேச தவணை (வங்கி விதிமுறைகளுக்கு உட்பட்டது)'
+                : 'Indicative monthly estimate (actual lender terms apply)'}
             </span>
           </div>
 

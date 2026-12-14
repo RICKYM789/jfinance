@@ -1,20 +1,88 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { 
+  Wallet,
   Home, 
   Car, 
   GraduationCap, 
   Briefcase, 
+  Building2,
   CheckCircle2, 
   FileText, 
   ChevronDown, 
   ChevronUp, 
   Percent,
-  Sparkles
+  Sparkles,
+  ShieldAlert,
+  Compass
 } from 'lucide-react';
 import { loansData } from '../data/loansData';
 import EMICalculator from '../components/EMICalculator';
 import { updateFaqSchema } from '../utils/seo';
+
+function LoanHeaderGraphic({ loanId, accentColor }) {
+  return (
+    <div
+      className="w-full h-36 sm:h-44 rounded-2xl border border-slate-200/80 overflow-hidden relative flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-blue-50/60"
+      role="img"
+      aria-label={`${loanId} header graphic`}
+    >
+      <div
+        className="absolute -right-8 -top-8 w-40 h-40 rounded-full opacity-15 blur-xl"
+        style={{ backgroundColor: accentColor }}
+      />
+      <div className="relative z-10 flex items-center gap-4 px-6">
+        {loanId === 'personal-loan' && (
+          <svg viewBox="0 0 120 80" className="w-28 h-20" fill="none">
+            <rect x="14" y="18" width="92" height="50" rx="10" fill="#064ED0" fillOpacity="0.1" stroke="#064ED0" strokeWidth="2.5" />
+            <circle cx="44" cy="43" r="12" fill="#22BF08" fillOpacity="0.2" stroke="#22BF08" strokeWidth="2.5" />
+            <path d="M40 43h8M44 39v8" stroke="#064ED0" strokeWidth="2.5" strokeLinecap="round" />
+            <rect x="66" y="34" width="28" height="6" rx="3" fill="#00B6EC" />
+            <rect x="66" y="46" width="20" height="6" rx="3" fill="#EFBA24" />
+          </svg>
+        )}
+        {loanId === 'home-loan' && (
+          <svg viewBox="0 0 120 80" className="w-28 h-20" fill="none">
+            <path d="M20 42L60 14L100 42" stroke="#064ED0" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="30" y="40" width="60" height="30" rx="4" fill="#00B6EC" fillOpacity="0.14" stroke="#064ED0" strokeWidth="2.5" />
+            <rect x="52" y="50" width="16" height="20" rx="2" fill="#EFBA24" />
+          </svg>
+        )}
+        {loanId === 'vehicle-loan' && (
+          <svg viewBox="0 0 120 80" className="w-28 h-20" fill="none">
+            <rect x="16" y="34" width="60" height="24" rx="6" fill="#22BF08" fillOpacity="0.15" stroke="#22BF08" strokeWidth="2.5" />
+            <path d="M76 40h18l10 10v8H76V40z" fill="#064ED0" fillOpacity="0.15" stroke="#064ED0" strokeWidth="2.5" strokeLinejoin="round" />
+            <circle cx="34" cy="60" r="8" fill="#0B132B" />
+            <circle cx="88" cy="60" r="8" fill="#0B132B" />
+            <path d="M22 28L38 18L56 26" stroke="#EFBA24" strokeWidth="3" strokeLinecap="round" />
+          </svg>
+        )}
+        {loanId === 'education-loan' && (
+          <svg viewBox="0 0 120 80" className="w-28 h-20" fill="none">
+            <polygon points="60,14 104,32 60,50 16,32" fill="#064ED0" fillOpacity="0.15" stroke="#064ED0" strokeWidth="2.5" strokeLinejoin="round" />
+            <path d="M36 42v16c0 6 11 10 24 10s24-4 24-10V42" stroke="#22BF08" strokeWidth="2.5" />
+            <line x1="96" y1="36" x2="96" y2="58" stroke="#EFBA24" strokeWidth="3" strokeLinecap="round" />
+          </svg>
+        )}
+        {loanId === 'business-loan' && (
+          <svg viewBox="0 0 120 80" className="w-28 h-20" fill="none">
+            <rect x="20" y="42" width="16" height="26" rx="3" fill="#00B6EC" />
+            <rect x="44" y="30" width="16" height="38" rx="3" fill="#064ED0" />
+            <rect x="68" y="20" width="16" height="48" rx="3" fill="#22BF08" />
+            <path d="M20 34L52 20L92 14" stroke="#EFBA24" strokeWidth="3" strokeLinecap="round" />
+          </svg>
+        )}
+        {loanId === 'loan-against-property' && (
+          <svg viewBox="0 0 120 80" className="w-28 h-20" fill="none">
+            <rect x="22" y="22" width="38" height="46" rx="4" fill="#064ED0" fillOpacity="0.14" stroke="#064ED0" strokeWidth="2.5" />
+            <rect x="64" y="32" width="34" height="36" rx="4" fill="#22BF08" fillOpacity="0.16" stroke="#22BF08" strokeWidth="2.5" />
+            <circle cx="81" cy="50" r="7" fill="#EFBA24" />
+          </svg>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function LoansPage({
   t,
@@ -29,10 +97,12 @@ export default function LoansPage({
 
   const getLoanIcon = (id) => {
     switch (id) {
+      case 'personal-loan': return Wallet;
       case 'home-loan': return Home;
       case 'vehicle-loan': return Car;
       case 'education-loan': return GraduationCap;
       case 'business-loan': return Briefcase;
+      case 'loan-against-property': return Building2;
       default: return Home;
     }
   };
@@ -42,6 +112,7 @@ export default function LoansPage({
   };
 
   const faqs = currentLang === 'ta' ? currentLoan.faqsTa : currentLoan.faqsEn;
+  const purposes = currentLang === 'ta' ? currentLoan.purposesTa : currentLoan.purposesEn;
   const whoCanApply = currentLang === 'ta' ? currentLoan.whoCanApplyTa : currentLoan.whoCanApplyEn;
   const documents = currentLang === 'ta' ? currentLoan.documentsTa : currentLoan.documentsEn;
 
@@ -93,6 +164,9 @@ export default function LoansPage({
       {/* Main Loan Details Container */}
       <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-xl space-y-12">
         
+        {/* Unique Loan Header Graphic */}
+        <LoanHeaderGraphic loanId={currentLoan.id} accentColor={currentLoan.accentColor} />
+
         {/* Loan Intro & Fast Action */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-slate-100 pb-10">
           <div className="lg:col-span-8 space-y-4">
@@ -151,6 +225,28 @@ export default function LoansPage({
           </div>
         </div>
 
+        {/* Loan Purposes Section */}
+        <div className="space-y-4">
+          <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+            <Compass className="w-5 h-5 text-[#064ED0]" />
+            <span>{currentLang === 'ta' ? 'கடன் நோக்கங்கள் (Loan Purposes)' : 'Covered Loan Purposes'}</span>
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {purposes.map((purpose, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2"
+              >
+                <span className="inline-flex w-7 h-7 rounded-lg bg-[#064ED0]/10 text-[#064ED0] font-black text-xs items-center justify-center">
+                  {idx + 1}
+                </span>
+                <h4 className="font-black text-sm text-slate-900">{purpose.title}</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">{purpose.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Eligibility & Documents Checklist */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           
@@ -158,7 +254,7 @@ export default function LoansPage({
           <div className="p-6 sm:p-7 rounded-3xl bg-slate-50 border border-slate-200/90 space-y-4">
             <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-              <span>{currentLang === 'ta' ? 'யார் விண்ணப்பிக்கலாம்? (Who Can Apply)' : 'Who Can Apply'}</span>
+              <span>{currentLang === 'ta' ? 'யார் விண்ணப்பிக்கலாம்? (Who Can Apply)' : 'Eligibility Guidance'}</span>
             </h3>
             <ul className="space-y-3">
               {whoCanApply.map((item, idx) => (
@@ -174,7 +270,7 @@ export default function LoansPage({
           <div className="p-6 sm:p-7 rounded-3xl bg-blue-50/40 border border-blue-200/80 space-y-4">
             <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
               <FileText className="w-5 h-5 text-blue-600" />
-              <span>{currentLang === 'ta' ? 'தேவையான ஆவணங்கள் (Documents Needed)' : 'Documents Needed Checklist'}</span>
+              <span>{currentLang === 'ta' ? 'தேவையான ஆவணங்கள் (வங்கியுடன் சரிபார்க்கவும்)' : 'Documents Checklist (Verify with Lenders)'}</span>
             </h3>
             <ul className="space-y-2.5">
               {documents.map((doc, idx) => (
@@ -186,6 +282,16 @@ export default function LoansPage({
             </ul>
           </div>
 
+        </div>
+
+        {/* Lender Terms Disclaimer */}
+        <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-950 flex items-start gap-3">
+          <ShieldAlert className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+          <p className="leading-relaxed">
+            {currentLang === 'ta'
+              ? 'முக்கிய குறிப்பு: ஜே பைனான்ஸ் பெஞ்ச் கடன் ஒப்புதலுக்கோ அல்லது தகுதிக்கோ உத்தரவாதம் அளிப்பதில்லை. கடன் ஒப்புதல், வட்டி விகிதம் மற்றும் ஆவணத் தேவைகள் சம்பந்தப்பட்ட வங்கிகள் மற்றும் நிதி நிறுவனங்களின் விதிமுறைகளுக்கு உட்பட்டவை.'
+              : 'Important Note: J Finance Bench provides free financial guidance only and does not promise or guarantee loan approval or eligibility. Final sanction, interest rates, and document requirements are subject to lender terms and credit policies.'}
+          </p>
         </div>
 
         {/* Integrated EMI Estimator */}

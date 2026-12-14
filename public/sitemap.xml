@@ -11,6 +11,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://jfinancebench.in/loans/personal-loan</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://jfinancebench.in/loans/home-loan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -27,6 +32,11 @@
   </url>
   <url>
     <loc>https://jfinancebench.in/loans/business-loan</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jfinancebench.in/loans/loan-against-property</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -68,7 +68,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-white text-[#0B132B] font-sans selection:bg-[#064ED0] selection:text-white">
       {/* Sticky Header with Logo, Navigation, Call & Language Switcher */}
       <Navbar
         currentLang={currentLang}

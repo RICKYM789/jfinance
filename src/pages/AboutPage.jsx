@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Heart, Award, MessageCircle, Sparkles, CheckCircle2, Phone, Building2 } from 'lucide-react';
+import { ShieldCheck, Heart, Award, MessageCircle, Sparkles, CheckCircle2, Phone, Building2, Camera } from 'lucide-react';
 
 export default function AboutPage({
   t,
@@ -189,6 +189,54 @@ export default function AboutPage({
           </p>
         </div>
       </div>
+
+      {/* Community & Founder Gallery Section (Awaiting Approved Real Photographs) */}
+      <section className="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200/90 shadow-sm space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#064ED0] text-xs font-bold uppercase tracking-wider">
+              <Camera className="w-3.5 h-3.5" />
+              <span>{currentLang === 'ta' ? 'களப்பணி & நிகழ்வுகள்' : 'Gallery'}</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+              {currentLang === 'ta'
+                ? 'நிறுவனர் & சமுதாயப் பணி புகைப்படத் தொகுப்பு'
+                : 'Founder & Community Initiatives Gallery'}
+            </h2>
+          </div>
+          <span className="text-xs font-semibold text-slate-500">
+            {currentLang === 'ta' ? 'உண்மையான களப் புகைப்படங்களுக்கான பிரிவு' : 'Reserved for approved real photographs'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          {[
+            {
+              title: currentLang === 'ta' ? 'நிறுவனர் உருவப்படம்' : 'Founder Portrait',
+              desc: currentLang === 'ta' ? 'திரு. வி. கென்னடி மகேஷ் அவர்களின் அங்கீகரிக்கப்பட்ட புகைப்படம்' : 'Approved photograph of Mr. V. Kennady Mahesh'
+            },
+            {
+              title: currentLang === 'ta' ? 'SHG / FIG / JLG களப் பணிகள்' : 'JCRCS Grassroots Activities',
+              desc: currentLang === 'ta' ? 'சமுதாய மேம்பாட்டு & விழிப்புணர்வு முகாம்கள்' : 'Community development & financial awareness sessions'
+            },
+            {
+              title: currentLang === 'ta' ? 'அலுவலக வழிகாட்டுதல் மையம்' : 'Consultation Office',
+              desc: currentLang === 'ta' ? 'கமானாயக்கன்பட்டி ஜே பைனான்ஸ் பெஞ்ச் அலுவலகம்' : 'J Finance Bench consultation centre'
+            }
+          ].map((slot, idx) => (
+            <div
+              key={idx}
+              className="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 p-6 flex flex-col items-center justify-center text-center min-h-44 space-y-2"
+            >
+              <div className="w-11 h-11 rounded-2xl bg-white border border-slate-200 text-slate-400 flex items-center justify-center">
+                <Camera className="w-5 h-5" />
+              </div>
+              <h3 className="font-black text-sm text-slate-800">{slot.title}</h3>
+              <p className="text-xs text-slate-500 leading-relaxed">{slot.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

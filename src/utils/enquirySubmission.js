@@ -1,11 +1,20 @@
 const WHATSAPP_NUMBER = '918870533017';
 
+const VALID_INCOME_SOURCES = [
+  'Salaried',
+  'Business',
+  'Self-employed',
+  'Daily wages',
+  'Agriculture & allied activities'
+];
+
 export function buildWhatsAppEnquiryUrl({
   name,
   mobile,
   loanType,
   town,
   amount,
+  source_of_income,
   note
 }) {
   const lines = [
@@ -16,6 +25,7 @@ export function buildWhatsAppEnquiryUrl({
     `Loan Type: ${loanType || 'General Guidance'}`,
     `Town / Village: ${town || 'TamilNadu'}`,
     `Expected Amount: ${amount || 'Flexible'}`,
+    `Source of Income: ${source_of_income || 'Not specified'}`,
   ];
 
   if (note && note.trim()) {
@@ -30,6 +40,10 @@ export function buildWhatsAppEnquiryUrl({
  * or synchronously opens WhatsApp with all enquiry details pre-filled.
  */
 export async function submitEnquiry(formData) {
+  if (!formData.source_of_income || !VALID_INCOME_SOURCES.includes(formData.source_of_income)) {
+    throw new Error('Please select a valid source of income.');
+  }
+
   const whatsappUrl = buildWhatsAppEnquiryUrl(formData);
   const endpoint = import.meta.env.VITE_FORM_ENDPOINT;
   const web3FormsKey = import.meta.env.VITE_WEB3FORMS_KEY;
@@ -40,6 +54,7 @@ export async function submitEnquiry(formData) {
     loanType: formData.loanType,
     town: formData.town,
     amount: formData.amount || 'Not specified',
+    source_of_income: formData.source_of_income,
     note: formData.note || '',
     source: formData.source || 'website',
     submittedAt: new Date().toISOString()

@@ -1,72 +1,152 @@
 export const loansData = [
   {
-    id: "home-loan",
-    slug: "home-loan",
-    titleEn: "Home Loan",
-    titleTa: "வீட்டுக் கடன் (Home Loan)",
-    taglineEn: "Buy, build or renovate your dream home",
-    taglineTa: "புதிய வீடு வாங்க, கட்ட அல்லது புதுப்பிக்க எளிய கடன்",
-    interestRate: "8.35% - 9.75%",
-    maxTenure: "30 Years",
-    maxFunding: "Up to 90% of Property Value",
-    introEn: "Whether you are looking to purchase a newly constructed house, buy a resale flat, construct on your own plot, or renovate your ancestral home, J Finance Bench provides end-to-end guidance to secure the most competitive interest rates with leading public and private banks.",
-    introTa: "புதிய வீடு வாங்குவது, பழைய வீடு வாங்குவது, சொந்த இடத்தில் வீடு கட்டுவது அல்லது உங்கள் வீட்டை புதுப்பிப்பது என எதுவாக இருந்தாலும், முன்னணி வங்கிகளில் குறைந்த வட்டியில் வீட்டுக் கடன் பெற நாங்கள் முழுமையாக வழிகாட்டுகிறோம்.",
+    id: "personal-loan",
+    slug: "personal-loan",
+    accentColor: "#064ED0",
+    titleEn: "Personal Loan",
+    titleTa: "தனிநபர் கடன் (Personal Loan)",
+    taglineEn: "Guidance for household needs, planned expenses, and emergencies",
+    taglineTa: "குடும்பத் தேவைகள், திட்டமிட்ட செலவுகள் மற்றும் அவசரத் தேவைகளுக்கான வழிகாட்டுதல்",
+    interestRate: "10.50% - 16.00%",
+    maxTenure: "Up to 5-6 Years",
+    maxFunding: "Based on Income & Lender Eligibility",
+    introEn: "When unexpected medical bills, family functions, or urgent household needs arise, choosing the right personal loan with transparent terms matters. J Finance Bench guides individuals to understand interest rates, processing charges, and repayment capacity before borrowing.",
+    introTa: "எதிர்பாராத மருத்துவச் செலவுகள், குடும்ப விழாக்கள் அல்லது அவசர குடும்பத் தேவைகள் ஏற்படும்போது, வெளிப்படையான விதிமுறைகளுடன் சரியான தனிநபர் கடனைத் தேர்ந்தெடுப்பது அவசியம். வட்டி விகிதம், செயலாக்கக் கட்டணம் மற்றும் திருப்பிச் செலுத்தும் திறனைப் புரிந்துகொள்ள நாங்கள் வழிகாட்டுகிறோம்.",
+    purposesEn: [
+      { title: "Household Needs", desc: "Essential home repairs, appliances, and family obligations." },
+      { title: "Planned Expenses", desc: "Weddings, family milestones, and scheduled commitments." },
+      { title: "Emergencies", desc: "Urgent medical care or unforeseen personal financial needs." }
+    ],
+    purposesTa: [
+      { title: "குடும்பத் தேவைகள்", desc: "அத்தியாவசிய வீட்டுப் பராமரிப்பு மற்றும் குடும்பப் பொறுப்புகள்." },
+      { title: "திட்டமிட்ட செலவுகள்", desc: "திருமணம், குடும்ப நிகழ்வுகள் மற்றும் திட்டமிட்ட தேவைகள்." },
+      { title: "அவசரத் தேவைகள்", desc: "அவசர மருத்துவச் செலவுகள் அல்லது எதிர்பாராத நிதித் தேவைகள்." }
+    ],
     whoCanApplyEn: [
-      "Salaried individuals working in Government, Public Sector, or Private Companies with minimum 1-2 years experience.",
-      "Self-employed business owners, traders, and shopkeepers with at least 2-3 years business continuity.",
-      "Self-employed professionals like Doctors, Engineers, Lawyers, Chartered Accountants.",
-      "Farmers and agriculturists with land records and verifiable harvest income."
+      "Salaried employees with stable monthly income and bank salary credits.",
+      "Self-employed individuals and small business owners with verifiable bank turnover.",
+      "Applicants meeting lender age, credit history, and repayment capacity norms."
     ],
     whoCanApplyTa: [
-      "அரசு அல்லது தனியார் துறையில் பணியாற்றும் மாத சம்பளக்காரர்கள் (குறைந்தது 1-2 வருட பணி அனுபவம்).",
-      "குறைந்தது 2-3 வருடங்களாக வணிகம் நடத்தும் சுயதொழில் செய்பவர்கள் மற்றும் கடை உரிமையாளர்கள்.",
-      "மருத்துவர்கள், பொறியாளர்கள், வழக்கறிஞர்கள் போன்ற தொழில் வல்லுநர்கள்.",
-      "விவசாய நில ஆவணங்கள் மற்றும் வருமான ஆதாரமுள்ள விவசாயிகள்."
+      "நிலையான மாத சம்பளம் மற்றும் வங்கி வரவு உள்ள பணியாளர்கள்.",
+      "வங்கிப் பரிவர்த்தனை ஆதாரமுள்ள சுயதொழில் மற்றும் சிறு வணிக உரிமையாளர்கள்.",
+      "வங்கிகளின் வயது, கடன் வரலாறு மற்றும் திருப்பிச் செலுத்தும் தகுதியுடையவர்கள்."
     ],
     documentsEn: [
-      "ID Proof: Aadhaar Card & PAN Card (Mandatory)",
-      "Address Proof: Voter ID, Passport, or Electricity Bill",
-      "Income Proof: Last 3 months Salary Slips & Form 16 (for Salaried)",
-      "Business Income Proof: 2 to 3 years ITR with computation & Profit & Loss Statement (for Business)",
-      "Bank Statements: Last 6 to 12 months updated bank passbook/statement",
-      "Property Documents: Sale Deed, Parent Deed (Thaim Pathiram), Patta, Chitta, EC (Encumbrance Certificate for 30 years), Approved Building Plan",
-      "Passport-size Photographs of applicant & co-applicant"
+      "ID Proof: Aadhaar Card & PAN Card",
+      "Address Proof: Aadhaar, Voter ID, or Utility Bill",
+      "Income Proof: Last 3 months Salary Slips (Salaried) or 2 years ITR (Self-employed)",
+      "Bank Statements: Last 6 months bank statement",
+      "Passport-size Photographs"
     ],
     documentsTa: [
-      "அடையாள அட்டை: ஆதார் அட்டை மற்றும் பான் கார்டு (கட்டாயம்)",
-      "முகவரி சான்று: வாக்காளர் அட்டை, பாஸ்போர்ட் அல்லது மின்சார கட்டண ரசீது",
-      "வருமான சான்று: கடந்த 3 மாத சம்பள ரசீது & பாரம் 16 (சம்பளக்காரர்களுக்கு)",
-      "வணிக வருமான சான்று: கடந்த 2-3 ஆண்டுகளுக்கான வருமான வரி கணக்கு (ITR) மற்றும் லாப நஷ்ட கணக்கு",
-      "வங்கி கணக்கு அறிக்கை: கடந்த 6 முதல் 12 மாதங்களுக்கான வங்கி ஸ்டேட்மென்ட்",
-      "சொத்து ஆவணங்கள்: விற்பனை பத்திரம், தாய் பத்திரம், பட்டா, சிட்டா, 30 வருட வில்லங்க சான்றிதழ் (EC), அங்கீகரிக்கப்பட்ட கட்டிட வரைபடம்",
-      "விண்ணப்பதாரர் மற்றும் இணை விண்ணப்பதாரரின் பாஸ்போர்ட் அளவு புகைப்படங்கள்"
+      "அடையாள அட்டை: ஆதார் அட்டை மற்றும் பான் கார்டு",
+      "முகவரி சான்று: ஆதார், வாக்காளர் அட்டை அல்லது மின் கட்டண ரசீது",
+      "வருமான சான்று: கடந்த 3 மாத சம்பள ரசீது அல்லது 2 ஆண்டு ITR",
+      "வங்கி கணக்கு அறிக்கை: கடந்த 6 மாத வங்கி ஸ்டேட்மென்ட்",
+      "பாஸ்போர்ட் அளவு புகைப்படங்கள்"
     ],
     faqsEn: [
       {
-        q: "What is the maximum loan amount I can get for a home loan?",
-        a: "Banks typically lend between 75% to 90% of the property value depending on the total loan amount and your repayment capacity."
+        q: "Does J Finance Bench approve or disburse personal loans directly?",
+        a: "No. J Finance Bench is strictly a free Financial Consulting Agency. Loan eligibility, interest rates, and final approval are solely decided by the respective bank or lender."
       },
       {
-        q: "Does J Finance Bench charge any consultation fee for Home Loan guidance?",
-        a: "No! Our guidance, document checking, and bank recommendation are 100% free with ₹0 fee."
-      },
-      {
-        q: "Can I get a home loan if I don't have ITR?",
-        a: "Yes, many cooperative banks, affordable housing finance companies (HFCs), and specialized lenders offer programs based on banking turnover and cash flow analysis. We will guide you to suitable institutions."
+        q: "Is there any consulting charge for personal loan guidance?",
+        a: "Zero fee. All our consultations and guidance services are completely free of cost."
       }
     ],
     faqsTa: [
       {
-        q: "வீட்டுக் கடனுக்கு அதிகபட்சமாக எவ்வளவு தொகை கிடைக்கும்?",
-        a: "சொத்தின் மதிப்பில் பொதுவாக 75% முதல் 90% வரை வங்கிகள் கடன் வழங்குகின்றன. இது உங்கள் மாத வருமானம் மற்றும் திருப்பிச் செலுத்தும் திறனைப் பொறுத்தது."
+        q: "ஜே பைனான்ஸ் பெஞ்ச் நேரடியாக தனிநபர் கடன் வழங்குகிறதா?",
+        a: "இல்லை. ஜே பைனான்ஸ் பெஞ்ச் ஒரு இலவச நிதி ஆலோசனை நிறுவனம் மட்டுமே. கடன் தகுதி மற்றும் ஒப்புதல் சம்பந்தப்பட்ட வங்கிகளால் மட்டுமே தீர்மானிக்கப்படும்."
       },
       {
-        q: "ஜே பைனான்ஸ் பெஞ்ச் வீட்டுக் கடன் ஆலோசனைக்கு கட்டணம் வசூலிக்கிறதா?",
-        a: "இல்லை! எங்களின் வழிகாட்டுதல், ஆவணங்கள் சரிபார்த்தல் மற்றும் வங்கி உதவி அனைத்தும் 100% இலவசம்."
+        q: "தனிநபர் கடன் ஆலோசனைக்கு கட்டணம் உண்டா?",
+        a: "இல்லை. எங்கள் ஆலோசனை சேவைகள் முற்றிலும் இலவசமானவை."
+      }
+    ],
+    defaultAmount: 300000,
+    defaultRate: 11.5,
+    defaultTenure: 3
+  },
+  {
+    id: "home-loan",
+    slug: "home-loan",
+    accentColor: "#00B6EC",
+    titleEn: "Home Loan",
+    titleTa: "வீட்டுக் கடன் (Home Loan)",
+    taglineEn: "Construction, house/flat purchase, residential plot, renovation & resale",
+    taglineTa: "வீடு கட்ட, வீடு/பிளாட் வாங்க, வீட்டுமனை வாங்க, புதுப்பிக்க & மறுவிற்பனை வீடு வாங்க",
+    interestRate: "8.35% - 9.75%",
+    maxTenure: "Up to 30 Years",
+    maxFunding: "Subject to Property Valuation & Lender Norms",
+    introEn: "Whether you are planning new home construction, purchasing a house or flat, buying a residential land/plot, renovating an existing home, or buying a resale property where eligible, J Finance Bench provides transparent, ₹0-fee guidance to help you compare suitable formal lenders.",
+    introTa: "புதிய வீடு கட்டுவது, வீடு அல்லது பிளாட் வாங்குவது, குடியிருப்பு நிலம்/மனை வாங்குவது, வீட்டைப் புதுப்பிப்பது அல்லது தகுதியான மறுவிற்பனை சொத்து வாங்குவது என எதுவாக இருந்தாலும், சரியான வங்கி வாய்ப்புகளைப் புரிந்துகொள்ள முற்றிலும் இலவச வழிகாட்டுதல் தருகிறோம்.",
+    purposesEn: [
+      { title: "House Construction", desc: "Building a new home on an owned residential plot." },
+      { title: "House or Flat Purchase", desc: "Buying a ready-to-move or under-construction house/apartment." },
+      { title: "Residential Land / Plot Purchase", desc: "Acquiring approved residential plots where eligible." },
+      { title: "Home Renovation & Resale", desc: "Upgrading an existing house or purchasing eligible resale property." }
+    ],
+    purposesTa: [
+      { title: "புதிய வீடு கட்டுதல்", desc: "சொந்த குடியிருப்பு மனையில் புதிய வீடு கட்டுவதற்கான வழிகாட்டுதல்." },
+      { title: "வீடு அல்லது பிளாட் வாங்குதல்", desc: "கட்டப்பட்ட வீடு அல்லது அடுக்குமாடி குடியிருப்பு வாங்க." },
+      { title: "குடியிருப்பு நிலம் / மனை வாங்குதல்", desc: "தகுதியான அங்கீகரிக்கப்பட்ட குடியிருப்பு மனை வாங்க." },
+      { title: "வீடு புதுப்பித்தல் & மறுவிற்பனை", desc: "தற்போதைய வீட்டைப் புதுப்பிக்க அல்லது தகுதியான மறுவிற்பனை சொத்து வாங்க." }
+    ],
+    whoCanApplyEn: [
+      "Salaried individuals with stable employment and verifiable payslips.",
+      "Self-employed business owners and traders with business continuity records.",
+      "Self-employed professionals and agriculturists meeting lender documentation norms."
+    ],
+    whoCanApplyTa: [
+      "நிலையான பணி மற்றும் சம்பள ஆதாரமுள்ள மாத சம்பளக்காரர்கள்.",
+      "தொழில் தொடர்ச்சி ஆவணங்கள் கொண்ட சுயதொழில் மற்றும் வணிகர்கள்.",
+      "வங்கி ஆவண விதிமுறைகளைப் பூர்த்தி செய்யும் தொழில் வல்லுநர்கள் மற்றும் விவசாயிகள்."
+    ],
+    documentsEn: [
+      "ID Proof: Aadhaar Card & PAN Card",
+      "Address Proof: Voter ID, Passport, or Electricity Bill",
+      "Income Proof: Last 3 months Salary Slips & Form 16 (Salaried) or 2-3 years ITR & Financials (Business)",
+      "Bank Statements: Last 6 to 12 months statement",
+      "Property Documents: Sale Deed, Parent Deed, Patta, Chitta, EC, Approved Building Plan (verify with lender)",
+      "Passport-size Photographs of applicant & co-applicant"
+    ],
+    documentsTa: [
+      "அடையாள அட்டை: ஆதார் அட்டை மற்றும் பான் கார்டு",
+      "முகவரி சான்று: வாக்காளர் அட்டை, பாஸ்போர்ட் அல்லது மின் கட்டண ரசீது",
+      "வருமான சான்று: 3 மாத சம்பள ரசீது & பாரம் 16 அல்லது 2-3 ஆண்டு ITR",
+      "வங்கி கணக்கு அறிக்கை: கடந்த 6 முதல் 12 மாத ஸ்டேட்மென்ட்",
+      "சொத்து ஆவணங்கள்: விற்பனை பத்திரம், தாய் பத்திரம், பட்டா, சிட்டா, EC, அங்கீகரிக்கப்பட்ட வரைபடம்",
+      "விண்ணப்பதாரர் மற்றும் இணை விண்ணப்பதாரரின் புகைப்படங்கள்"
+    ],
+    faqsEn: [
+      {
+        q: "How much funding can I get for a home loan?",
+        a: "Loan-to-value ratios and sanction amounts depend on property valuation, income, and the respective lender's credit policy."
       },
       {
-        q: "வருமான வரி (ITR) தாக்கல் செய்யாதவர்களும் வீட்டுக் கடன் பெற முடியுமா?",
-        a: "ஆம், வங்கி பரிவர்த்தனைகள் மற்றும் தினசரி பணப்புழக்கத்தை அடிப்படையாகக் கொண்டு கடன் வழங்கும் கூட்டுறவு வங்கிகள் மற்றும் வீட்டு வசதி நிறுவனங்களுக்கு நாங்கள் உங்களுக்கு வழிகாட்டுகிறோம்."
+        q: "Does J Finance Bench charge any fee for Home Loan consulting?",
+        a: "No. Our consulting, document checklist review, and guidance are 100% free of cost."
+      },
+      {
+        q: "Can I get guidance if I don't have ITR?",
+        a: "Some housing finance institutions assess cash-flow and banking turnover; eligibility depends on each lender's terms."
+      }
+    ],
+    faqsTa: [
+      {
+        q: "வீட்டுக் கடனுக்கு எவ்வளவு தொகை கிடைக்கும்?",
+        a: "சொத்து மதிப்பீடு, உங்கள் வருமானம் மற்றும் சம்பந்தப்பட்ட வங்கியின் கடன் கொள்கையின் அடிப்படையில் கடன் தொகை தீர்மானிக்கப்படும்."
+      },
+      {
+        q: "வீட்டுக் கடன் ஆலோசனைக்கு ஜே பைனான்ஸ் பெஞ்ச் கட்டணம் வசூலிக்கிறதா?",
+        a: "இல்லை! எங்கள் ஆலோசனை மற்றும் வழிகாட்டுதல் அனைத்தும் 100% இலவசம்."
+      },
+      {
+        q: "ITR இல்லாதவர்களும் ஆலோசனை பெறலாமா?",
+        a: "ஆம், வங்கிப் பரிவர்த்தனைகளின் அடிப்படையில் கடன் வழங்கும் நிறுவனங்களின் விதிமுறைகளைப் புரிந்துகொள்ள நாங்கள் வழிகாட்டுவோம்."
       }
     ],
     defaultAmount: 2500000,
@@ -76,119 +156,141 @@ export const loansData = [
   {
     id: "vehicle-loan",
     slug: "vehicle-loan",
+    accentColor: "#22BF08",
     titleEn: "Vehicle Loan",
     titleTa: "வாகனக் கடன் (Vehicle Loan)",
-    taglineEn: "Car, bike, tractor or commercial vehicle finance",
-    taglineTa: "கார், இருசக்கர வாகனம் அல்லது வணிக வாகனங்களுக்கான கடன்",
-    interestRate: "7.90% - 11.50%",
-    maxTenure: "7 Years",
-    maxFunding: "Up to 100% on-road funding for selected models",
-    introEn: "Drive your personal car, upgrade your two-wheeler, or expand your transport fleet with commercial vehicles and tractors. We help you compare low interest rates, minimal down payments, and fast disbursements across banks and NBFCs.",
-    introTa: "சொந்த கார் வாங்கவோ, பைக் வாங்கவோ அல்லது டிராக்டர், சரக்கு வாகனங்கள் வாங்கி உங்கள் தொழிலை பெருக்கவோ குறைந்த வட்டி மற்றும் குறைந்த முன்பணத்தில் கடன் பெற வழிகாட்டுகிறோம்.",
+    taglineEn: "New & used vehicles, commercial vehicles, tractors, JCB-type loaders & Poclain-type excavators",
+    taglineTa: "புதிய & பழைய வாகனங்கள், வணிக வாகனங்கள், டிராக்டர்கள், JCB & Poclain இயந்திரங்கள்",
+    interestRate: "7.90% - 12.50%",
+    maxTenure: "Up to 7 Years",
+    maxFunding: "Subject to Vehicle Valuation & Lender Policy",
+    introEn: "From personal cars and two-wheelers to commercial trucks, agricultural tractors, JCB-type backhoe loaders, and Poclain-type excavators, J Finance Bench helps families, farmers, and contractors understand financing options across banks and formal lenders.",
+    introTa: "சொந்த கார், இருசக்கர வாகனம் முதல் சரக்கு வாகனங்கள், விவசாய டிராக்டர்கள், JCB போன்ற பேக்ஹோ லோடர்கள் மற்றும் Poclain போன்ற எக்ஸ்கவேட்டர்கள் வரை பொருத்தமான கடன் வாய்ப்புகளைப் புரிந்துகொள்ள வழிகாட்டுகிறோம்.",
+    purposesEn: [
+      { title: "New & Used Vehicles", desc: "Personal cars, two-wheelers, and eligible pre-owned vehicles." },
+      { title: "Commercial Vehicles", desc: "Goods carriers, mini-trucks, passenger vans, and fleet transport." },
+      { title: "Tractors & Farm Equipment", desc: "Agricultural tractors and haulage machinery for farmers." },
+      { title: "JCB & Poclain Earthmovers", desc: "JCB-type backhoe loaders and Poclain-type excavators for contractors." }
+    ],
+    purposesTa: [
+      { title: "புதிய & பழைய வாகனங்கள்", desc: "சொந்த கார்கள், பைக்குகள் மற்றும் தகுதியான பழைய வாகனங்கள்." },
+      { title: "வணிக வாகனங்கள்", desc: "சரக்கு வாகனங்கள், மினி லாரிகள் மற்றும் போக்குவரத்து வாகனங்கள்." },
+      { title: "டிராக்டர்கள்", desc: "விவசாயப் பயன்பாட்டிற்கான டிராக்டர்கள் மற்றும் வேளாண் வாகனங்கள்." },
+      { title: "JCB & Poclain இயந்திரங்கள்", desc: "ஒப்பந்ததாரர்களுக்கான JCB வகை லோடர்கள் மற்றும் Poclain வகை எக்ஸ்கவேட்டர்கள்." }
+    ],
     whoCanApplyEn: [
-      "Salaried individuals with a minimum monthly salary of ₹15,000.",
-      "Self-employed individuals, traders, contractors, and transport operators.",
-      "Farmers for tractors, mini trucks, and agricultural transport.",
-      "Fleet owners seeking commercial vehicle financing."
+      "Salaried individuals meeting minimum income and credit criteria.",
+      "Self-employed individuals, contractors, and fleet operators.",
+      "Farmers seeking tractors or agricultural transport vehicles."
     ],
     whoCanApplyTa: [
-      "மாதம் ₹15,000-க்கு மேல் வருமானம் ஈட்டும் சம்பளக்காரர்கள்.",
-      "சுயதொழில் செய்வோர், வியாபாரிகள், ஒப்பந்ததாரர்கள் மற்றும் போக்குவரத்து நடத்துநர்கள்.",
-      "டிராக்டர் மற்றும் வேளாண் வாகனங்கள் வாங்க விரும்பும் விவசாயிகள்.",
-      "வணிக வாகனங்களை வாங்க விரும்பும் லாரி/வேன் உரிமையாளர்கள்."
+      "தகுந்த வருமான ஆதாரம் கொண்ட மாத சம்பளக்காரர்கள்.",
+      "சுயதொழில் செய்வோர், ஒப்பந்ததாரர்கள் மற்றும் போக்குவரத்து உரிமையாளர்கள்.",
+      "டிராக்டர் மற்றும் வேளாண் வாகனங்கள் வாங்க விரும்பும் விவசாயிகள்."
     ],
     documentsEn: [
-      "Aadhaar Card, PAN Card, Driving Licence",
-      "Salary slips (last 3 months) or ITR (last 2 years)",
+      "Aadhaar Card, PAN Card & Driving Licence (where applicable)",
+      "Salary slips (3 months) or ITR / business records (2 years)",
       "Bank Statement for last 6 months",
-      "Proforma Invoice / Quotation from authorized vehicle dealer",
-      "Passport size photos"
+      "Proforma Invoice / Quotation or Valuation Report (for used/heavy machinery)",
+      "Passport-size photos"
     ],
     documentsTa: [
-      "ஆதார் அட்டை, பான் கார்டு, ஓட்டுநர் உரிமம் (Driving Licence)",
-      "சம்பள ரசீதுகள் (3 மாதங்கள்) அல்லது வருமான வரி அறிக்கை (2 ஆண்டுகள்)",
+      "ஆதார் அட்டை, பான் கார்டு மற்றும் ஓட்டுநர் உரிமம்",
+      "சம்பள ரசீதுகள் (3 மாதங்கள்) அல்லது ITR / தொழில் ஆவணங்கள்",
       "கடந்த 6 மாத வங்கி கணக்கு அறிக்கை",
-      "வாகன விற்பனையாளரிடமிருந்து பெறப்பட்ட விலை மதிப்பீடு (Quotation/Proforma Invoice)",
+      "வாகன விலை மதிப்பீடு (Quotation) அல்லது பழைய வாகன மதிப்பீட்டு அறிக்கை",
       "பாஸ்போர்ட் அளவு புகைப்படங்கள்"
     ],
     faqsEn: [
       {
-        q: "Can I get a loan for a used or second-hand car?",
-        a: "Yes, loans are available for certified pre-owned cars up to 80-85% of their valuation."
+        q: "Can I get guidance for JCB-type backhoe loaders or Poclain-type excavators?",
+        a: "Yes. We help contractors and earthmoving equipment buyers understand equipment finance terms, down-payment requirements, and bank/NBFC options."
       },
       {
-        q: "How fast is vehicle loan processing?",
-        a: "With complete documents, approvals typically take between 24 to 72 hours."
+        q: "Are used vehicles eligible for loan guidance?",
+        a: "Many lenders finance eligible pre-owned cars, commercial vehicles, and machinery subject to inspection, age limits, and valuation."
       }
     ],
     faqsTa: [
       {
-        q: "பழைய காருக்கு (Used Car) கடன் கிடைக்குமா?",
-        a: "ஆம், பயன்படுத்திய கார்களுக்கும் அவற்றின் மதிப்பீட்டில் 80-85% வரை கடன் பெற வழிகாட்டுகிறோம்."
+        q: "JCB அல்லது Poclain போன்ற கனரக இயந்திரங்களுக்கு கடன் வழிகாட்டுதல் கிடைக்குமா?",
+        a: "ஆம். ஒப்பந்ததாரர்கள் மற்றும் இயந்திர உரிமையாளர்களுக்கு வங்கி மற்றும் நிதி நிறுவனங்களின் விதிமுறைகளைப் புரிந்துகொள்ள வழிகாட்டுகிறோம்."
       },
       {
-        q: "வாகனக் கடன் பெற எத்தனை நாட்கள் ஆகும்?",
-        a: "சரியான ஆவணங்கள் இருந்தால் பொதுவாக 24 முதல் 72 மணி நேரத்திற்குள் கடன் ஒப்புதல் கிடைக்கும்."
+        q: "பழைய வாகனங்களுக்கும் ஆலோசனை கிடைக்குமா?",
+        a: "ஆம், வாகனத்தின் வயது மற்றும் மதிப்பீட்டின் அடிப்படையில் கடன் வழங்கும் நிறுவனங்களைப் பற்றி வழிகாட்டுகிறோம்."
       }
     ],
     defaultAmount: 650000,
-    defaultRate: 9.0,
+    defaultRate: 9.25,
     defaultTenure: 5
   },
   {
     id: "education-loan",
     slug: "education-loan",
+    accentColor: "#064ED0",
     titleEn: "Education Loan",
     titleTa: "கல்விக் கடன் (Education Loan)",
-    taglineEn: "Studies in India or abroad with student-friendly terms",
-    taglineTa: "உள்நாடு மற்றும் வெளிநாட்டு உயர்கல்விக்கான கல்விக் கடன்",
+    taglineEn: "Guidance for tuition fees and study-related costs in India or abroad",
+    taglineTa: "உள்நாடு மற்றும் வெளிநாட்டுப் படிப்புகளுக்கான கல்விக் கட்டணம் & கல்விச் செலவு வழிகாட்டுதல்",
     interestRate: "8.50% - 11.00%",
-    maxTenure: "Up to 15 Years (After Moratorium)",
-    maxFunding: "Up to ₹1.5 Crore (Overseas Studies)",
-    introEn: "Don't let financial constraints hold back your higher education. J Finance Bench guides students and parents through bank education loans for Engineering, Medical, MBA, and overseas universities.",
-    introTa: "பணப் பற்றாக்குறை உங்கள் குழந்தைகளின் உயர்கல்வி கனவை தடுக்கக் கூடாது. என்ஜினீயரிங், மருத்துவம், எம்பிஏ மற்றும் வெளிநாட்டுப் படிப்புகளுக்கு வங்கி கல்விக் கடன் பெற உதவுகிறோம்.",
+    maxTenure: "Up to 15 Years (Post-Moratorium)",
+    maxFunding: "Subject to Admission & Lender Terms",
+    introEn: "Higher education should not stall due to unclear bank procedures. J Finance Bench helps students and parents understand formal education loan options covering college tuition fees and essential study-related costs in India and abroad.",
+    introTa: "சரியான வழிகாட்டுதல் இல்லாததால் மாணவர்களின் உயர்கல்வி பாதிக்கப்படக் கூடாது. இந்தியாவிலும் வெளிநாட்டிலும் கல்லூரிக் கட்டணம் மற்றும் கல்வி தொடர்பான செலவுகளுக்கான வங்கி கடன் வாய்ப்புகளைப் புரிந்துகொள்ள மாணவர்கள் மற்றும் பெற்றோருக்கு உதவுகிறோம்.",
+    purposesEn: [
+      { title: "Tuition Fees", desc: "Institutional tuition, examination, and laboratory charges." },
+      { title: "Study-Related Costs", desc: "Hostel, books, equipment, and travel expenses where eligible." },
+      { title: "India & Abroad Studies", desc: "Undergraduate, postgraduate, professional, and overseas programs." }
+    ],
+    purposesTa: [
+      { title: "கல்விக் கட்டணம்", desc: "கல்லூரி மற்றும் பல்கலைக்கழகப் பயிற்சி மற்றும் தேர்வுக் கட்டணங்கள்." },
+      { title: "கல்வி தொடர்பான செலவுகள்", desc: "விடுதி, புத்தகங்கள், உபகரணங்கள் மற்றும் தகுதியான பயணச் செலவுகள்." },
+      { title: "உள்நாடு & வெளிநாட்டுப் படிப்பு", desc: "இளங்கலை, முதுகலை மற்றும் வெளிநாட்டுப் பட்டப்படிப்புகள்." }
+    ],
     whoCanApplyEn: [
-      "Indian nationals who have secured admission to recognized colleges/universities in India or abroad through merit or entrance examinations.",
-      "Parent or legal guardian as co-borrower / guarantor.",
-      "Eligible undergraduate, postgraduate, and professional degree students."
+      "Indian students with confirmed admission to recognized colleges or universities.",
+      "Parent or legal guardian acting as co-borrower as required by the lender.",
+      "Applicants fulfilling academic and bank KYC/collateral norms (verify with lender)."
     ],
     whoCanApplyTa: [
-      "இந்தியாவில் அல்லது வெளிநாட்டில் உள்ள அங்கீகரிக்கப்பட்ட கல்லூரிகளில் சேர்க்கை பெற்ற இந்திய மாணவர்கள்.",
-      "பெற்றோர் அல்லது பாதுகாவலர் இணை விண்ணப்பதாரராக இருக்க வேண்டும்.",
-      "இளங்கலை, முதுகலை மற்றும் தொழில்முறை படிப்புகளுக்கு விண்ணப்பிக்கலாம்."
+      "அங்கீகரிக்கப்பட்ட கல்லூரிகள் அல்லது பல்கலைக்கழகங்களில் சேர்க்கை பெற்ற இந்திய மாணவர்கள்.",
+      "வங்கி விதிமுறைப்படி இணை விண்ணப்பதாரராக இருக்கும் பெற்றோர் அல்லது பாதுகாவலர்.",
+      "கல்வி மற்றும் வங்கி ஆவண விதிமுறைகளைப் பூர்த்தி செய்யும் விண்ணப்பதாரர்கள்."
     ],
     documentsEn: [
-      "Admission Letter & Fee Schedule from College/University",
-      "Mark sheets of 10th, 12th, and Graduation (if applicable)",
-      "Student & Parent Aadhaar Card, PAN Card",
-      "Parent Income Proof (Salary slip/ITR) & 6 months bank statement",
-      "Collateral security documents (for loans above ₹7.5 Lakhs where required)"
+      "Admission Letter & Official Fee Schedule from the institution",
+      "10th, 12th, and previous degree mark sheets",
+      "Student & Co-borrower Aadhaar Card and PAN Card",
+      "Co-borrower Income Proof & 6 months bank statement",
+      "Collateral security documents (where required by lender limits)"
     ],
     documentsTa: [
-      "கல்லூரி சேர்க்கை கடிதம் (Admission Letter) மற்றும் கட்டண விவரம் (Fee Schedule)",
+      "கல்லூரி சேர்க்கை கடிதம் மற்றும் அதிகாரப்பூர்வ கட்டண விவரம்",
       "10-ஆம், 12-ஆம் வகுப்பு மற்றும் பட்டப்படிப்பு மதிப்பெண் சான்றிதழ்கள்",
-      "மாணவர் மற்றும் பெற்றோரின் ஆதார் அட்டை, பான் கார்டு",
-      "பெற்றோரின் வருமான சான்று மற்றும் 6 மாத வங்கி கணக்கு அறிக்கை",
-      "₹7.5 லட்சத்திற்கு மேற்பட்ட கடன்களுக்கு சொத்து பிணைய ஆவணங்கள் (தேவைப்படும் இடங்களில்)"
+      "மாணவர் மற்றும் பெற்றோரின் ஆதார் அட்டை மற்றும் பான் கார்டு",
+      "பெற்றோரின் வருமான சான்று மற்றும் 6 மாத வங்கி ஸ்டேட்மென்ட்",
+      "பிணைய ஆவணங்கள் (வங்கி விதிமுறைகளுக்கு உட்பட்டு)"
     ],
     faqsEn: [
       {
-        q: "What is the moratorium period in education loans?",
-        a: "Course duration + 1 year (or 6 months after getting a job). During this study period, you are not forced to pay full EMIs."
+        q: "What study expenses are usually covered in education loans?",
+        a: "Banks typically consider tuition fees, hostel/mess charges, books, and required equipment subject to their scheme rules."
       },
       {
-        q: "Is collateral required for education loans?",
-        a: "Loans up to ₹7.5 Lakhs generally do not require tangible collateral depending on bank credit norms."
+        q: "Is collateral always required?",
+        a: "Collateral thresholds vary by bank and government guarantee schemes; verify exact limits with the respective lender."
       }
     ],
     faqsTa: [
       {
-        q: "கல்விக் கடனில் மொரட்டோரியம் (Moratorium) காலம் என்றால் என்ன?",
-        a: "படிப்பு காலம் + படிப்பு முடிந்த பிறகு 1 வருடம் வரை முழு தவணை செலுத்தத் தேவையில்லை. வேலை கிடைத்த பின்னரே தவணை தொடங்கலாம்."
+        q: "கல்விக் கடனில் எந்தச் செலவுகள் அடங்கும்?",
+        a: "கல்லூரி கட்டணம், விடுதி கட்டணம், புத்தகங்கள் மற்றும் கல்வி உபகரணங்கள் ஆகியவை வங்கி விதிமுறைகளுக்கு உட்பட்டு பரிசீலிக்கப்படும்."
       },
       {
-        q: "கல்விக் கடனுக்கு சொத்து அடமானம் தேவையா?",
-        a: "₹7.5 லட்சம் வரையிலான கடன்களுக்கு பொதுவாக சொத்து அடமானம் தேவையில்லை; வங்கிகளின் விதிமுறைகளுக்கு ஏற்ப மாறுபடும்."
+        q: "அனைத்து கல்விக் கடன்களுக்கும் சொத்து அடமானம் தேவையா?",
+        a: "வங்கி விதிமுறைகள் மற்றும் கடன் தொகையைப் பொறுத்து அடமானத் தேவை மாறுபடும்."
       }
     ],
     defaultAmount: 800000,
@@ -198,61 +300,143 @@ export const loansData = [
   {
     id: "business-loan",
     slug: "business-loan",
+    accentColor: "#EFBA24",
     titleEn: "Business Loan",
     titleTa: "தொழில் கடன் (Business Loan)",
-    taglineEn: "Start or grow your enterprise, MSME or trading unit",
-    taglineTa: "புதிய தொழில் தொடங்க மற்றும் வணிகத்தை விரிவுபடுத்த கடன்",
-    interestRate: "9.50% - 14.00%",
+    taglineEn: "Working capital, machinery/equipment & business expansion guidance",
+    taglineTa: "நடைமுறை மூலதனம், இயந்திரங்கள் & தொழில் விரிவாக்கத்திற்கான இலவச வழிகாட்டுதல்",
+    interestRate: "9.50% - 15.00%",
     maxTenure: "Up to 10 Years",
-    maxFunding: "Working Capital & Term Loans up to ₹5 Crores",
-    introEn: "Power up your business with secured and collateral-free business loans, overdraft facilities, machinery financing, and working capital lines. We assist MSMEs, retailers, manufacturers, and service providers across TamilNadu.",
-    introTa: "சொத்து பிணையமில்லாத MSME கடன்கள், புதிய இயந்திரங்கள் வாங்குவதற்கான கடன் மற்றும் தினசரி பணப்புழக்கத்திற்கான மூலதனக் கடன்களை எளிதாகப் பெற நாங்கள் வழிகாட்டுகிறோம்.",
+    maxFunding: "Based on Turnover, Cash Flow & Lender Norms",
+    introEn: "Growing enterprises, women entrepreneurs, retailers, and MSMEs need clear guidance to match their capital needs with repayment capacity. J Finance Bench helps business owners evaluate working capital, equipment financing, and expansion options transparently.",
+    introTa: "வளரும் நிறுவனங்கள், பெண் தொழில்முனைவோர், வியாபாரிகள் மற்றும் MSME-க்கள் தங்கள் திருப்பிச் செலுத்தும் திறனுக்கு ஏற்ப மூலதனத்தைத் திட்டமிட வேண்டும். நடைமுறை மூலதனம், உபகரணங்கள் மற்றும் தொழில் விரிவாக்கக் கடன் வாய்ப்புகளைப் புரிந்துகொள்ள இலவசமாக வழிகாட்டுகிறோம்.",
+    purposesEn: [
+      { title: "Working Capital", desc: "Day-to-day inventory, raw materials, and cash-flow management." },
+      { title: "Equipment & Machinery", desc: "Purchasing tools, machinery, and productive business assets." },
+      { title: "Business Expansion", desc: "Opening new branches, scaling capacity, or upgrading premises." }
+    ],
+    purposesTa: [
+      { title: "நடைமுறை மூலதனம் (Working Capital)", desc: "தினசரி சரக்கு, மூலப்பொருட்கள் மற்றும் பணப்புழக்க மேலாண்மை." },
+      { title: "இயந்திரங்கள் & உபகரணங்கள்", desc: "தொழில் இயந்திரங்கள் மற்றும் உற்பத்தி சொத்துக்கள் வாங்க." },
+      { title: "தொழில் விரிவாக்கம்", desc: "புதிய கிளை தொடங்குதல் அல்லது வணிகத் திறனை உயர்த்துதல்." }
+    ],
     whoCanApplyEn: [
-      "Sole Proprietors, Partnership Firms, and Private Limited Companies.",
-      "Manufacturing, Trading, and Service sector enterprises with at least 1 year active operations.",
-      "New and expanding local businesses with verifiable income or project plans."
+      "Proprietorships, Partnerships, and Private Limited businesses.",
+      "MSMEs, traders, manufacturers, and service providers with active operations.",
+      "Women entrepreneurs and aspiring business owners exploring formal credit."
     ],
     whoCanApplyTa: [
-      "தனியுரிமை நிறுவனங்கள், கூட்டாண்மை நிறுவனங்கள் மற்றும் பிரைவேட் லிமிடெட் கம்பெனிகள்.",
-      "உற்பத்தி, வர்த்தகம் மற்றும் சேவைத் துறைகளில் இயங்கும் வணிகங்கள்.",
-      "தொழிலை விரிவாக்க விரும்பும் உள்ளூர் தொழில்முனைவோர்."
+      "தனியுரிமை, கூட்டாண்மை மற்றும் பிரைவேட் லிமிடெட் நிறுவனங்கள்.",
+      "உற்பத்தி, வர்த்தகம் மற்றும் சேவைத் துறைகளில் இயங்கும் MSME நிறுவனங்கள்.",
+      "வங்கி கடன் வாய்ப்புகளைத் தேடும் பெண் தொழில்முனைவோர் மற்றும் சிறு வணிகர்கள்."
     ],
     documentsEn: [
-      "Business Registration / Udyam MSME Certificate / GST Certificate",
-      "PAN Card & Aadhaar of all Partners / Directors / Proprietor",
-      "Last 12 months Bank Statements of current accounts",
-      "Last 2-3 years Audited Financials & ITR with computation",
-      "Project Report / Quotation for machinery or expansion"
+      "Udyam MSME Registration / GST Certificate / Trade Licence",
+      "PAN Card & Aadhaar of Proprietor / Partners / Directors",
+      "Last 12 months Current/Business Bank Statements",
+      "Last 2-3 years ITR & Financials (where applicable)",
+      "Machinery quotation or business project summary"
     ],
     documentsTa: [
-      "உத்யாம் MSME பதிவு சான்றிதழ், GST பதிவு சான்றிதழ் / கடை உரிமம்",
-      "உரிமையாளரின் பான் கார்டு & ஆதார் அட்டை",
-      "நிறுவனத்தின் 12 மாத நடப்புக் கணக்கு (Current Account) அறிக்கை",
-      "கடந்த 2-3 ஆண்டுகளுக்கான தணிக்கை செய்யப்பட்ட கணக்குகள் & ITR",
-      "புதிய இயந்திரங்களுக்கான விலை பட்டியல் மற்றும் திட்ட அறிக்கை (Project Report)"
+      "உத்யாம் MSME பதிவு / GST சான்றிதழ் / வணிக உரிமம்",
+      "உரிமையாளர் / பங்குதாரர்களின் பான் கார்டு & ஆதார் அட்டை",
+      "கடந்த 12 மாத வணிக வங்கி கணக்கு அறிக்கை",
+      "கடந்த 2-3 ஆண்டு ITR மற்றும் கணக்குகள் (தேவைப்படும் இடங்களில்)",
+      "இயந்திர விலை பட்டியல் அல்லது தொழில் திட்ட அறிக்கை"
     ],
     faqsEn: [
       {
-        q: "Can I get a business loan without pledging land or property?",
-        a: "Yes! Many leading banks and NBFCs offer unsecured business loans and working capital limits based on GST returns and bank turnover."
+        q: "Can small business owners get guidance beyond group loans?",
+        a: "Yes. J Finance Bench specifically helps entrepreneurs and families transition to formal individual or enterprise financing suited to their repayment capacity."
       },
       {
-        q: "How does J Finance Bench help with business loans?",
-        a: "We verify your Udyam, GST, bank balances, help prepare bank-ready project outlines, and match you with the bank most eager to fund your sector."
+        q: "Do you guarantee business loan approval?",
+        a: "No. Loan sanction and terms are solely decided by the lending bank or financial institution based on their credit norms."
       }
     ],
     faqsTa: [
       {
-        q: "சொத்து அடமானம் இல்லாமல் தொழில் கடன் பெற முடியுமா?",
-        a: "ஆம்! GST மற்றும் வங்கிப் பரிவர்த்தனைகளின் அடிப்படையில் பல முன்னணி வங்கிகள் சொத்து அடமானம் இன்றி தொழில் கடன் வழங்குகின்றன."
+        q: "குழுக் கடன்களுக்கு அப்பால் சிறு தொழில் முனைவோர் ஆலோசனை பெற முடியுமா?",
+        a: "ஆம். சுயஉதவிக் குழுக் கடன்களுக்கு அப்பால் தனிப்பட்ட தொழில் வளர்ச்சிக்கான முறையான வங்கி வாய்ப்புகளைப் புரிந்துகொள்ள வழிகாட்டுகிறோம்."
       },
       {
-        q: "ஜே பைனான்ஸ் பெஞ்ச் வணிக கடன்களுக்கு எவ்வாறு உதவுகிறது?",
-        a: "உங்கள் GST, வங்கி அறிக்கைகள் மற்றும் திட்ட அறிக்கையை சரிபார்த்து, உங்கள் தொழிலுக்கு சாதகமான சிறந்த வங்கியைத் தேர்ந்தெடுத்துத் தருகிறோம்."
+        q: "கடன் ஒப்புதலுக்கு உத்தரவாதம் அளிக்கப்படுகிறதா?",
+        a: "இல்லை. கடன் ஒப்புதல் மற்றும் விதிமுறைகள் சம்பந்தப்பட்ட வங்கிகளால் மட்டுமே தீர்மானிக்கப்படும்."
       }
     ],
     defaultAmount: 1000000,
     defaultRate: 10.5,
     defaultTenure: 5
+  },
+  {
+    id: "loan-against-property",
+    slug: "loan-against-property",
+    accentColor: "#22BF08",
+    titleEn: "Loan Against Property",
+    titleTa: "சொத்து ஈட்டுக் கடன் (Loan Against Property)",
+    taglineEn: "Guidance for leveraging eligible flats, land, and acceptable property assets",
+    taglineTa: "தகுதியான வீடு, பிளாட், நிலம் மற்றும் சொத்துக்கள் மீதான கடன் வழிகாட்டுதல்",
+    interestRate: "9.00% - 12.50%",
+    maxTenure: "Up to 15 Years",
+    maxFunding: "Subject to Property Valuation & Lender Norms",
+    introEn: "Property owners looking to unlock capital against eligible flats, land, or other acceptable property assets for business growth, asset creation, or major family commitments need clear guidance on valuation, legal title checks, and repayment obligations. J Finance Bench offers free consulting to help you evaluate suitable options responsibly.",
+    introTa: "தகுதியான வீடு, பிளாட், நிலம் அல்லது பிற ஏற்கத்தக்க சொத்துக்களை அடிப்படையாகக் கொண்டு தொழில் வளர்ச்சி அல்லது பெரிய தேவைகளுக்குக் கடன் பெற விரும்புவோருக்கு, சொத்து மதிப்பீடு, சட்ட ஆவண சரிபார்ப்பு மற்றும் திருப்பிச் செலுத்தும் பொறுப்புகள் குறித்து இலவசமாக வழிகாட்டுகிறோம்.",
+    purposesEn: [
+      { title: "Eligible Flats & Residential Houses", desc: "Unlocking value from self-occupied or rented residential property." },
+      { title: "Eligible Land & Plots", desc: "Financing against clear-title, marketable land where accepted by lenders." },
+      { title: "Commercial & Acceptable Assets", desc: "Using approved commercial or mixed-use property for long-term needs." }
+    ],
+    purposesTa: [
+      { title: "தகுதியான பிளாட் & வீடுகள்", desc: "சொந்த குடியிருப்பு அல்லது வாடகை வீட்டின் மீது நீண்ட கால நிதி திட்டமிடல்." },
+      { title: "தகுதியான நிலம் & மனைகள்", desc: "தெளிவான உரிமை ஆவணங்கள் கொண்ட நிலங்களின் மீது வங்கி விதிமுறைப்படி கடன்." },
+      { title: "வணிக & ஏற்கத்தக்க சொத்துக்கள்", desc: "அங்கீகரிக்கப்பட்ட வணிகச் சொத்துக்கள் மூலம் பெரிய தேவைகளை நிறைவேற்ற." }
+    ],
+    whoCanApplyEn: [
+      "Salaried or self-employed individuals owning clear-title, unencumbered property.",
+      "Business owners seeking longer-tenure funding backed by acceptable property assets.",
+      "Co-owners joining as applicants meeting lender income and legal title checks."
+    ],
+    whoCanApplyTa: [
+      "தெளிவான உரிமை ஆவணங்கள் கொண்ட சொத்து உரிமையாளர்கள்.",
+      "சொத்து ஆதாரத்துடன் நீண்ட கால நிதி தேடும் வணிக உரிமையாளர்கள்.",
+      "வங்கியின் வருமானம் மற்றும் சட்ட சரிபார்ப்பு விதிகளைப் பூர்த்தி செய்யும் இணை உரிமையாளர்கள்."
+    ],
+    documentsEn: [
+      "ID & Address Proof: Aadhaar Card, PAN Card, Utility Bill",
+      "Income Proof: Salary slips / Form 16 or 2-3 years ITR & business financials",
+      "Bank Statements: Last 6 to 12 months statement",
+      "Property Title Chain: Sale Deed, Parent Deed, Patta, Chitta, 30-year EC & tax receipts (verify with lender)",
+      "Passport-size Photographs of property owners"
+    ],
+    documentsTa: [
+      "அடையாள & முகவரி சான்று: ஆதார் அட்டை, பான் கார்டு",
+      "வருமான சான்று: சம்பள ரசீது அல்லது 2-3 ஆண்டு ITR & கணக்குகள்",
+      "வங்கி கணக்கு அறிக்கை: கடந்த 6 முதல் 12 மாத ஸ்டேட்மென்ட்",
+      "சொத்து ஆவணங்கள்: விற்பனை பத்திரம், தாய் பத்திரம், பட்டா, சிட்டா, 30 வருட EC & வரி ரசீதுகள்",
+      "சொத்து உரிமையாளர்களின் புகைப்படங்கள்"
+    ],
+    faqsEn: [
+      {
+        q: "What properties are acceptable for a Loan Against Property?",
+        a: "Acceptance depends on clear legal title, marketability, location, and each lender's property policy. Always verify property eligibility with the lender."
+      },
+      {
+        q: "Does J Finance Bench guarantee sanction on my property?",
+        a: "No. We provide 100% free consulting to help organize documents and understand lender terms; final sanction is strictly at the lender's discretion."
+      }
+    ],
+    faqsTa: [
+      {
+        q: "எந்த வகையான சொத்துக்கள் சொத்து ஈட்டுக் கடனுக்கு ஏற்றுக்கொள்ளப்படும்?",
+        a: "சொத்தின் தெளிவான சட்ட உரிமை, இருப்பிடம் மற்றும் சம்பந்தப்பட்ட வங்கியின் சொத்துக் கொள்கையைப் பொறுத்து இது அமையும்."
+      },
+      {
+        q: "என் சொத்திற்கு கடன் உறுதியாகக் கிடைக்குமா?",
+        a: "இல்லை. நாங்கள் இலவச ஆலோசனை மட்டுமே வழங்குகிறோம்; கடன் ஒப்புதல் வங்கியின் மதிப்பீட்டைப் பொறுத்தது."
+      }
+    ],
+    defaultAmount: 1500000,
+    defaultRate: 9.75,
+    defaultTenure: 12
   }
 ];

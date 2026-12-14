@@ -26,6 +26,7 @@ export default function ContactPage({
     loanType: 'Home Loan',
     town: '',
     amount: '',
+    source_of_income: '',
     message: ''
   });
   const [submitResult, setSubmitResult] = useState(null);
@@ -47,6 +48,7 @@ export default function ContactPage({
         loanType: formData.loanType,
         town: formData.town,
         amount: formData.amount,
+        source_of_income: formData.source_of_income,
         note: formData.message,
         source: 'contact_page'
       });
@@ -79,6 +81,7 @@ export default function ContactPage({
       loanType: formData.loanType,
       town: formData.town,
       amount: formData.amount,
+      source_of_income: formData.source_of_income,
       note: formData.message || 'Please call me back.'
     });
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -223,7 +226,7 @@ export default function ContactPage({
               100% Free Callback Service
             </span>
             <h3 className="text-2xl font-black text-slate-900 tracking-tight">
-              {currentLang === 'ta' ? 'இலவச ஆலோசனைக் படிவம்' : 'Send an Instant Loan Inquiry'}
+              {t.enquiry.modalTitle}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600">
               {t.enquiry.modalSubtitle}
@@ -336,12 +339,14 @@ export default function ContactPage({
                     id="contact-loan-type"
                     value={formData.loanType}
                     onChange={(e) => setFormData({ ...formData, loanType: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600 bg-slate-50/50"
+                    className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#064ED0] bg-slate-50/50"
                   >
+                    <option value="Personal Loan">Personal Loan (தனிநபர் கடன்)</option>
                     <option value="Home Loan">Home Loan (வீட்டுக் கடன்)</option>
                     <option value="Vehicle Loan">Vehicle Loan (வாகனக் கடன்)</option>
                     <option value="Education Loan">Education Loan (கல்விக் கடன்)</option>
                     <option value="Business Loan">Business Loan (தொழில் கடன்)</option>
+                    <option value="Loan Against Property">Loan Against Property (சொத்து ஈட்டுக் கடன்)</option>
                     <option value="Other">Other Advisory</option>
                   </select>
                 </div>
@@ -357,7 +362,7 @@ export default function ContactPage({
                     value={formData.town}
                     onChange={(e) => setFormData({ ...formData, town: e.target.value })}
                     placeholder={t.enquiry.townPlaceholder}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 bg-slate-50/50"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#064ED0] bg-slate-50/50"
                   />
                 </div>
               </div>
@@ -372,8 +377,32 @@ export default function ContactPage({
                   value={formData.amount}
                   onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
                   placeholder={t.enquiry.amountPlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 bg-slate-50/50"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#064ED0] bg-slate-50/50"
                 />
+              </div>
+
+              {/* Source of Income (Required immediately after Expected Amount) */}
+              <div>
+                <label htmlFor="contact-source-of-income" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  {t.enquiry.sourceOfIncome} *
+                </label>
+                <select
+                  id="contact-source-of-income"
+                  name="source_of_income"
+                  required
+                  value={formData.source_of_income}
+                  onChange={(e) => setFormData({ ...formData, source_of_income: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#064ED0] bg-slate-50/50"
+                >
+                  <option value="" disabled>
+                    {t.enquiry.sourceOfIncomePlaceholder}
+                  </option>
+                  {t.enquiry.incomeOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>
