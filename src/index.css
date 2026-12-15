@@ -12,6 +12,7 @@
   }
 }
 
+html,
 body {
   margin: 0;
   padding: 0;
@@ -19,7 +20,7 @@ body {
   background-color: #FFFFFF;
   color: #0B132B;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 #root {

@@ -49,7 +49,12 @@ function useReversibleScrollReveal(containerRef) {
     if (!root) return undefined;
 
     const elements = root.querySelectorAll('.scroll-reveal');
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const isReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isSmallMobile =
+      window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+
+    if (isReduced || typeof IntersectionObserver === 'undefined') {
       elements.forEach((el) => el.classList.add('is-visible'));
       return undefined;
     }
@@ -59,12 +64,13 @@ function useReversibleScrollReveal(containerRef) {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-          } else {
+          } else if (!isSmallMobile) {
+            // Reverse scroll effects cleanly on larger screens while preventing tall sections on mobile from disappearing
             entry.target.classList.remove('is-visible');
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: '60px 0px 40px 0px' }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -173,7 +179,7 @@ export default function HomePage({
     : '/assets/service-hero.gif';
 
   return (
-    <div ref={pageRef} className="space-y-16 sm:space-y-24 pb-16 bg-white">
+    <div ref={pageRef} className="space-y-16 sm:space-y-24 pb-24 md:pb-16 bg-white overflow-x-clip">
       
       {/* 1. ANIMATED HERO (Continuous white background with subtle blue & green lighting) */}
       <section className="relative pt-6 sm:pt-10 bg-white overflow-hidden">
@@ -190,7 +196,7 @@ export default function HomePage({
           {/* Top Pill Badge */}
           <div className="text-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50/90 border border-[#064ED0]/20 text-[#064ED0] text-xs sm:text-sm font-extrabold">
-              <span className="w-2 h-2 rounded-full bg-[#22BF08] animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-[#22BF08] animate-pulse flex-shrink-0"></span>
               <span>
                 {currentLang === 'ta'
                   ? '⚡ 100% இலவச கடன் ஆலோசனை மையம் · தமிழ்நாடு'
@@ -205,7 +211,7 @@ export default function HomePage({
               type="button"
               onClick={scrollToConsultation}
               aria-label={currentLang === 'ta' ? 'இலவச ஆலோசனைப் பகுதிக்குச் செல்ல' : 'Scroll to free consultation section'}
-              className="w-full block bg-white focus:outline-none cursor-pointer group"
+              className="w-full block bg-transparent focus:outline-none cursor-pointer group"
             >
               {!heroMediaFailed ? (
                 <img
@@ -219,7 +225,7 @@ export default function HomePage({
                   className="w-full max-h-72 sm:max-h-80 object-contain mx-auto block"
                 />
               ) : (
-                <div className="py-6 sm:py-8 px-4 bg-white flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+                <div className="py-5 sm:py-8 px-2 bg-transparent grid grid-cols-4 gap-3 sm:gap-8 max-w-xl mx-auto">
                   {[
                     { Icon: Home, color: '#064ED0', bg: 'bg-blue-50', label: currentLang === 'ta' ? 'வீடு' : 'Home' },
                     { Icon: Car, color: '#22BF08', bg: 'bg-emerald-50', label: currentLang === 'ta' ? 'வாகனம்' : 'Vehicle' },
@@ -235,8 +241,8 @@ export default function HomePage({
                         }`}
                         style={{ animationDelay: `${idx * 0.35}s` }}
                       >
-                        <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-3xl ${item.bg} flex items-center justify-center shadow-sm`}>
-                          <IconComp className="w-8 h-8 sm:w-10 sm:h-10" style={{ color: item.color }} />
+                        <div className={`w-14 h-14 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl ${item.bg} flex items-center justify-center shadow-sm`}>
+                          <IconComp className="w-7 h-7 sm:w-10 sm:h-10" style={{ color: item.color }} />
                         </div>
                         <span className="text-xs font-extrabold text-[#0B132B]">{item.label}</span>
                       </div>
@@ -392,7 +398,7 @@ export default function HomePage({
                     : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700 font-semibold'
                 }`}
               >
-                <span className="block text-xs truncate">{opt.label}</span>
+                <span className="block text-xs leading-tight">{opt.label}</span>
                 <span className={`block text-[10px] mt-0.5 ${heroLoanType === opt.id ? 'text-blue-100' : 'text-slate-500'}`}>
                   {opt.rate}
                 </span>
@@ -595,7 +601,7 @@ export default function HomePage({
           </h2>
         </div>
 
-        <div className="flex lg:grid lg:grid-cols-4 gap-5 overflow-x-auto pb-2 snap-x snap-mandatory">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             {
               icon: null,
@@ -627,7 +633,8 @@ export default function HomePage({
             return (
               <div
                 key={idx}
-                className="min-w-[260px] sm:min-w-[280px] lg:min-w-0 snap-start bg-white p-7 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 group flex-shrink-0"
+                className="scroll-reveal bg-white p-7 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 group"
+                data-motion={idx % 2 === 0 ? 'left' : 'right'}
               >
                 <div className={`w-12 h-12 rounded-2xl font-black text-xl flex items-center justify-center mb-4 border ${card.iconBg}`}>
                   {Icon ? <Icon className="w-6 h-6" /> : card.textBadge}

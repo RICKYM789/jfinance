@@ -23,11 +23,11 @@ export default function Logo({ className = "h-12", lightMode = false, showWordma
         } ${className}`}
       />
       {showWordmark && (
-        <div className="hidden sm:flex flex-col leading-tight">
-          <span className="text-sm sm:text-base font-black tracking-tight text-[#0B132B]">
+        <div className="flex flex-col leading-tight">
+          <span className="text-xs sm:text-base font-black tracking-tight text-[#0B132B] whitespace-nowrap">
             <span className="text-[#064ED0]">J</span> Finance <span className="text-[#22BF08]">Bench</span>
           </span>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          <span className="hidden sm:block text-[10px] font-bold uppercase tracking-wider text-slate-500">
             Financial Consulting Agency
           </span>
         </div>

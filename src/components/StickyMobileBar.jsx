@@ -12,7 +12,7 @@ export default function StickyMobileBar({ t, onOpenEnquiry }) {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-transform active:scale-95"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#22BF08] hover:bg-emerald-600 text-white font-bold text-xs shadow-sm transition-transform active:scale-95"
         >
           <MessageCircle className="w-4 h-4 fill-current" />
           <span>{t.stickyMobile.whatsapp}</span>
@@ -21,7 +21,7 @@ export default function StickyMobileBar({ t, onOpenEnquiry }) {
         {/* Direct Call Button */}
         <a
           href="tel:+918870533017"
-          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm transition-transform active:scale-95"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#EFBA24] hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm transition-transform active:scale-95"
         >
           <Phone className="w-4 h-4 fill-current" />
           <span>{t.stickyMobile.call}</span>
@@ -29,8 +29,9 @@ export default function StickyMobileBar({ t, onOpenEnquiry }) {
 
         {/* Quick Enquiry Opener */}
         <button
+          type="button"
           onClick={() => onOpenEnquiry()}
-          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition-transform active:scale-95 cursor-pointer"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#064ED0] hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-transform active:scale-95 cursor-pointer"
         >
           <FileText className="w-4 h-4" />
           <span>{t.stickyMobile.apply}</span>

@@ -38,10 +38,10 @@ export default function Navbar({
         <Link 
           to="/"
           onClick={closeMobileMenu}
-          className="text-left focus:outline-none cursor-pointer flex items-center"
+          className="text-left focus:outline-none cursor-pointer flex items-center min-w-0"
           aria-label="J Finance Bench Home"
         >
-          <Logo className="h-11 sm:h-12" />
+          <Logo className="h-9 sm:h-12" />
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -165,7 +165,7 @@ export default function Navbar({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white/98 backdrop-blur-xl px-4 py-4 space-y-2 shadow-xl animate-fade-in">
+        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-xl max-h-[82vh] overflow-y-auto">
           <div className="grid grid-cols-2 gap-2 mb-2">
             <a
               href="tel:+918870533017"
