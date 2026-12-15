@@ -3,6 +3,9 @@ export const loansData = [
     id: "personal-loan",
     slug: "personal-loan",
     accentColor: "#064ED0",
+    headerImage: "/assets/loans/personal-header.webp",
+    headerAltEn: "Woman reviewing household budget and loan documents at home in Tamil Nadu",
+    headerAltTa: "வீட்டில் குடும்ப வரவு செலவு மற்றும் கடன் ஆவணங்களைப் பரிசீலிக்கும் காட்சி",
     titleEn: "Personal Loan",
     titleTa: "தனிநபர் கடன் (Personal Loan)",
     taglineEn: "Guidance for household needs, planned expenses, and emergencies",
@@ -13,14 +16,44 @@ export const loansData = [
     introEn: "When unexpected medical bills, family functions, or urgent household needs arise, choosing the right personal loan with transparent terms matters. J Finance Bench guides individuals to understand interest rates, processing charges, and repayment capacity before borrowing.",
     introTa: "எதிர்பாராத மருத்துவச் செலவுகள், குடும்ப விழாக்கள் அல்லது அவசர குடும்பத் தேவைகள் ஏற்படும்போது, வெளிப்படையான விதிமுறைகளுடன் சரியான தனிநபர் கடனைத் தேர்ந்தெடுப்பது அவசியம். வட்டி விகிதம், செயலாக்கக் கட்டணம் மற்றும் திருப்பிச் செலுத்தும் திறனைப் புரிந்துகொள்ள நாங்கள் வழிகாட்டுகிறோம்.",
     purposesEn: [
-      { title: "Household Needs", desc: "Essential home repairs, appliances, and family obligations." },
-      { title: "Planned Expenses", desc: "Weddings, family milestones, and scheduled commitments." },
-      { title: "Emergencies", desc: "Urgent medical care or unforeseen personal financial needs." }
+      {
+        title: "Household Needs",
+        desc: "Essential home repairs, appliances, and family obligations.",
+        image: "/assets/loans/personal-purpose-household.webp",
+        alt: "Tamil Nadu family reviewing household budget together at home"
+      },
+      {
+        title: "Planned Expenses",
+        desc: "Weddings, family milestones, and scheduled commitments.",
+        image: "/assets/loans/personal-purpose-planned.webp",
+        alt: "South Indian multi-generational family celebrating a planned family occasion"
+      },
+      {
+        title: "Emergencies",
+        desc: "Urgent medical care or unforeseen personal financial needs.",
+        image: "/assets/loans/personal-purpose-emergency.webp",
+        alt: "Doctor consulting with a patient during an urgent healthcare visit"
+      }
     ],
     purposesTa: [
-      { title: "குடும்பத் தேவைகள்", desc: "அத்தியாவசிய வீட்டுப் பராமரிப்பு மற்றும் குடும்பப் பொறுப்புகள்." },
-      { title: "திட்டமிட்ட செலவுகள்", desc: "திருமணம், குடும்ப நிகழ்வுகள் மற்றும் திட்டமிட்ட தேவைகள்." },
-      { title: "அவசரத் தேவைகள்", desc: "அவசர மருத்துவச் செலவுகள் அல்லது எதிர்பாராத நிதித் தேவைகள்." }
+      {
+        title: "குடும்பத் தேவைகள்",
+        desc: "அத்தியாவசிய வீட்டுப் பராமரிப்பு மற்றும் குடும்பப் பொறுப்புகள்.",
+        image: "/assets/loans/personal-purpose-household.webp",
+        alt: "குடும்ப வரவு செலவு திட்டமிடும் தமிழ்நாடு குடும்பம்"
+      },
+      {
+        title: "திட்டமிட்ட செலவுகள்",
+        desc: "திருமணம், குடும்ப நிகழ்வுகள் மற்றும் திட்டமிட்ட தேவைகள்.",
+        image: "/assets/loans/personal-purpose-planned.webp",
+        alt: "குடும்ப விழா மற்றும் சுப நிகழ்வுத் திட்டமிடல்"
+      },
+      {
+        title: "அவசரத் தேவைகள்",
+        desc: "அவசர மருத்துவச் செலவுகள் அல்லது எதிர்பாராத நிதித் தேவைகள்.",
+        image: "/assets/loans/personal-purpose-emergency.webp",
+        alt: "அவசர மருத்துவ ஆலோசனை மற்றும் உதவி"
+      }
     ],
     whoCanApplyEn: [
       "Salaried employees with stable monthly income and bank salary credits.",
@@ -74,6 +107,9 @@ export const loansData = [
     id: "home-loan",
     slug: "home-loan",
     accentColor: "#00B6EC",
+    headerImage: "/assets/loans/home-header.webp",
+    headerAltEn: "South Indian independent house alongside an approved residential plot",
+    headerAltTa: "தென்னிந்திய வீடு மற்றும் அருகிலுள்ள குடியிருப்பு மனை",
     titleEn: "Home Loan",
     titleTa: "வீட்டுக் கடன் (Home Loan)",
     taglineEn: "Construction, house/flat purchase, residential plot, renovation & resale",
@@ -84,16 +120,68 @@ export const loansData = [
     introEn: "Whether you are planning new home construction, purchasing a house or flat, buying a residential land/plot, renovating an existing home, or buying a resale property where eligible, J Finance Bench provides transparent, ₹0-fee guidance to help you compare suitable formal lenders.",
     introTa: "புதிய வீடு கட்டுவது, வீடு அல்லது பிளாட் வாங்குவது, குடியிருப்பு நிலம்/மனை வாங்குவது, வீட்டைப் புதுப்பிப்பது அல்லது தகுதியான மறுவிற்பனை சொத்து வாங்குவது என எதுவாக இருந்தாலும், சரியான வங்கி வாய்ப்புகளைப் புரிந்துகொள்ள முற்றிலும் இலவச வழிகாட்டுதல் தருகிறோம்.",
     purposesEn: [
-      { title: "House Construction", desc: "Building a new home on an owned residential plot." },
-      { title: "House or Flat Purchase", desc: "Buying a ready-to-move or under-construction house/apartment." },
-      { title: "Residential Land / Plot Purchase", desc: "Acquiring approved residential plots where eligible." },
-      { title: "Home Renovation & Resale", desc: "Upgrading an existing house or purchasing eligible resale property." }
+      {
+        title: "House Construction",
+        desc: "Building a new home on an owned residential plot.",
+        image: "/assets/loans/home-purpose-construction.webp",
+        alt: "New residential house under construction in Tamil Nadu"
+      },
+      {
+        title: "House or Flat Purchase",
+        desc: "Buying a ready-to-move or under-construction house/apartment.",
+        image: "/assets/loans/home-purpose-purchase.webp",
+        alt: "Completed modern independent family house in Tamil Nadu"
+      },
+      {
+        title: "Residential Land / Plot Purchase",
+        desc: "Acquiring approved residential plots where eligible.",
+        image: "/assets/loans/home-purpose-plot.webp",
+        alt: "Fenced residential plot with boundary stones ready for home construction"
+      },
+      {
+        title: "Home Renovation",
+        desc: "Upgrading, repairing, or extending an existing residential home.",
+        image: "/assets/loans/home-purpose-renovation.webp",
+        alt: "Interior painting and home renovation work in progress"
+      },
+      {
+        title: "Resale Property",
+        desc: "Purchasing an eligible resale house or residential flat.",
+        image: "/assets/loans/home-purpose-resale.webp",
+        alt: "Multi-storey residential apartment building available for resale"
+      }
     ],
     purposesTa: [
-      { title: "புதிய வீடு கட்டுதல்", desc: "சொந்த குடியிருப்பு மனையில் புதிய வீடு கட்டுவதற்கான வழிகாட்டுதல்." },
-      { title: "வீடு அல்லது பிளாட் வாங்குதல்", desc: "கட்டப்பட்ட வீடு அல்லது அடுக்குமாடி குடியிருப்பு வாங்க." },
-      { title: "குடியிருப்பு நிலம் / மனை வாங்குதல்", desc: "தகுதியான அங்கீகரிக்கப்பட்ட குடியிருப்பு மனை வாங்க." },
-      { title: "வீடு புதுப்பித்தல் & மறுவிற்பனை", desc: "தற்போதைய வீட்டைப் புதுப்பிக்க அல்லது தகுதியான மறுவிற்பனை சொத்து வாங்க." }
+      {
+        title: "புதிய வீடு கட்டுதல்",
+        desc: "சொந்த குடியிருப்பு மனையில் புதிய வீடு கட்டுவதற்கான வழிகாட்டுதல்.",
+        image: "/assets/loans/home-purpose-construction.webp",
+        alt: "புதிய வீடு கட்டுமானப் பணிகள்"
+      },
+      {
+        title: "வீடு அல்லது பிளாட் வாங்குதல்",
+        desc: "கட்டப்பட்ட வீடு அல்லது அடுக்குமாடி குடியிருப்பு வாங்க.",
+        image: "/assets/loans/home-purpose-purchase.webp",
+        alt: "நவீன தனி வீடு"
+      },
+      {
+        title: "குடியிருப்பு நிலம் / மனை வாங்குதல்",
+        desc: "தகுதியான அங்கீகரிக்கப்பட்ட குடியிருப்பு மனை வாங்க.",
+        image: "/assets/loans/home-purpose-plot.webp",
+        alt: "எல்லைக் கற்களுடன் கூடிய குடியிருப்பு மனை"
+      },
+      {
+        title: "வீடு புதுப்பித்தல்",
+        desc: "தற்போதைய வீட்டைப் புதுப்பிக்க, வண்ணம் பூச அல்லது விரிவுபடுத்த.",
+        image: "/assets/loans/home-purpose-renovation.webp",
+        alt: "வீடு புதுப்பித்தல் மற்றும் வண்ணம் பூசும் பணி"
+      },
+      {
+        title: "மறுவிற்பனை சொத்து (Resale)",
+        desc: "தகுதியான மறுவிற்பனை வீடு அல்லது பிளாட் வாங்க.",
+        image: "/assets/loans/home-purpose-resale.webp",
+        alt: "அடுக்குமாடி குடியிருப்பு கட்டிடம்"
+      }
     ],
     whoCanApplyEn: [
       "Salaried individuals with stable employment and verifiable payslips.",
@@ -157,6 +245,9 @@ export const loansData = [
     id: "vehicle-loan",
     slug: "vehicle-loan",
     accentColor: "#22BF08",
+    headerImage: "/assets/loans/vehicle-header.webp",
+    headerAltEn: "Car, motorcycle, truck, tractor, JCB backhoe loader and Poclain excavator in a South Indian vehicle yard",
+    headerAltTa: "கார், பைக், லாரி, டிராக்டர், JCB மற்றும் Poclain இயந்திரங்கள் நிறுத்தப்பட்டுள்ள வாகன வளாகம்",
     titleEn: "Vehicle Loan",
     titleTa: "வாகனக் கடன் (Vehicle Loan)",
     taglineEn: "New & used vehicles, commercial vehicles, tractors, JCB-type loaders & Poclain-type excavators",
@@ -167,16 +258,68 @@ export const loansData = [
     introEn: "From personal cars and two-wheelers to commercial trucks, agricultural tractors, JCB-type backhoe loaders, and Poclain-type excavators, J Finance Bench helps families, farmers, and contractors understand financing options across banks and formal lenders.",
     introTa: "சொந்த கார், இருசக்கர வாகனம் முதல் சரக்கு வாகனங்கள், விவசாய டிராக்டர்கள், JCB போன்ற பேக்ஹோ லோடர்கள் மற்றும் Poclain போன்ற எக்ஸ்கவேட்டர்கள் வரை பொருத்தமான கடன் வாய்ப்புகளைப் புரிந்துகொள்ள வழிகாட்டுகிறோம்.",
     purposesEn: [
-      { title: "New & Used Vehicles", desc: "Personal cars, two-wheelers, and eligible pre-owned vehicles." },
-      { title: "Commercial Vehicles", desc: "Goods carriers, mini-trucks, passenger vans, and fleet transport." },
-      { title: "Tractors & Farm Equipment", desc: "Agricultural tractors and haulage machinery for farmers." },
-      { title: "JCB & Poclain Earthmovers", desc: "JCB-type backhoe loaders and Poclain-type excavators for contractors." }
+      {
+        title: "New & Used Vehicles",
+        desc: "Personal cars, two-wheelers, and eligible pre-owned vehicles.",
+        image: "/assets/loans/vehicle-purpose-new-used.webp",
+        alt: "New and pre-owned cars and motorcycle at a vehicle dealership"
+      },
+      {
+        title: "Commercial Vehicles",
+        desc: "Goods carriers, mini-trucks, passenger vans, and fleet transport.",
+        image: "/assets/loans/vehicle-purpose-commercial.webp",
+        alt: "Commercial cargo trucks and goods carriers parked at a fleet yard"
+      },
+      {
+        title: "Tractors & Farm Equipment",
+        desc: "Agricultural tractors and haulage machinery for farmers.",
+        image: "/assets/loans/vehicle-purpose-tractor.webp",
+        alt: "Red agricultural tractor working in farmland in Tamil Nadu"
+      },
+      {
+        title: "JCB-Type Backhoe Loaders",
+        desc: "Yellow backhoe loaders for earthmoving and site contractors.",
+        image: "/assets/loans/vehicle-purpose-jcb.webp",
+        alt: "Yellow JCB-type backhoe loader on a construction site"
+      },
+      {
+        title: "Poclain-Type Excavators",
+        desc: "Tracked crawler excavators for infrastructure and quarry work.",
+        image: "/assets/loans/vehicle-purpose-poclain.webp",
+        alt: "Yellow Poclain-type crawler excavator operating at an excavation site"
+      }
     ],
     purposesTa: [
-      { title: "புதிய & பழைய வாகனங்கள்", desc: "சொந்த கார்கள், பைக்குகள் மற்றும் தகுதியான பழைய வாகனங்கள்." },
-      { title: "வணிக வாகனங்கள்", desc: "சரக்கு வாகனங்கள், மினி லாரிகள் மற்றும் போக்குவரத்து வாகனங்கள்." },
-      { title: "டிராக்டர்கள்", desc: "விவசாயப் பயன்பாட்டிற்கான டிராக்டர்கள் மற்றும் வேளாண் வாகனங்கள்." },
-      { title: "JCB & Poclain இயந்திரங்கள்", desc: "ஒப்பந்ததாரர்களுக்கான JCB வகை லோடர்கள் மற்றும் Poclain வகை எக்ஸ்கவேட்டர்கள்." }
+      {
+        title: "புதிய & பழைய வாகனங்கள்",
+        desc: "சொந்த கார்கள், பைக்குகள் மற்றும் தகுதியான பழைய வாகனங்கள்.",
+        image: "/assets/loans/vehicle-purpose-new-used.webp",
+        alt: "புதிய மற்றும் பழைய கார்கள் மற்றும் இருசக்கர வாகனம்"
+      },
+      {
+        title: "வணிக வாகனங்கள்",
+        desc: "சரக்கு வாகனங்கள், மினி லாரிகள் மற்றும் போக்குவரத்து வாகனங்கள்.",
+        image: "/assets/loans/vehicle-purpose-commercial.webp",
+        alt: "வணிக சரக்கு லாரிகள்"
+      },
+      {
+        title: "டிராக்டர்கள்",
+        desc: "விவசாயப் பயன்பாட்டிற்கான டிராக்டர்கள் மற்றும் வேளாண் வாகனங்கள்.",
+        image: "/assets/loans/vehicle-purpose-tractor.webp",
+        alt: "விவசாய நிலத்தில் இயங்கும் டிராக்டர்"
+      },
+      {
+        title: "JCB வகை பேக்ஹோ லோடர்கள்",
+        desc: "கட்டுமான மற்றும் மண் அள்ளும் பணிகளுக்கான JCB இயந்திரங்கள்.",
+        image: "/assets/loans/vehicle-purpose-jcb.webp",
+        alt: "கட்டுமான தளத்தில் JCB பேக்ஹோ லோடர்"
+      },
+      {
+        title: "Poclain வகை எக்ஸ்கவேட்டர்கள்",
+        desc: "அகழ்வு மற்றும் உள்கட்டமைப்புப் பணிகளுக்கான Poclain இயந்திரங்கள்.",
+        image: "/assets/loans/vehicle-purpose-poclain.webp",
+        alt: "அகழ்வு பணியில் Poclain எக்ஸ்கவேட்டர்"
+      }
     ],
     whoCanApplyEn: [
       "Salaried individuals meeting minimum income and credit criteria.",
@@ -230,6 +373,9 @@ export const loansData = [
     id: "education-loan",
     slug: "education-loan",
     accentColor: "#064ED0",
+    headerImage: "/assets/loans/education-header.webp",
+    headerAltEn: "Tamil Nadu college student studying with books and laptop on campus",
+    headerAltTa: "கல்லூரி வளாகத்தில் புத்தகங்கள் மற்றும் மடிக்கணினியுடன் படிக்கும் மாணவி",
     titleEn: "Education Loan",
     titleTa: "கல்விக் கடன் (Education Loan)",
     taglineEn: "Guidance for tuition fees and study-related costs in India or abroad",
@@ -240,14 +386,44 @@ export const loansData = [
     introEn: "Higher education should not stall due to unclear bank procedures. J Finance Bench helps students and parents understand formal education loan options covering college tuition fees and essential study-related costs in India and abroad.",
     introTa: "சரியான வழிகாட்டுதல் இல்லாததால் மாணவர்களின் உயர்கல்வி பாதிக்கப்படக் கூடாது. இந்தியாவிலும் வெளிநாட்டிலும் கல்லூரிக் கட்டணம் மற்றும் கல்வி தொடர்பான செலவுகளுக்கான வங்கி கடன் வாய்ப்புகளைப் புரிந்துகொள்ள மாணவர்கள் மற்றும் பெற்றோருக்கு உதவுகிறோம்.",
     purposesEn: [
-      { title: "Tuition Fees", desc: "Institutional tuition, examination, and laboratory charges." },
-      { title: "Study-Related Costs", desc: "Hostel, books, equipment, and travel expenses where eligible." },
-      { title: "India & Abroad Studies", desc: "Undergraduate, postgraduate, professional, and overseas programs." }
+      {
+        title: "Tuition Fees",
+        desc: "Institutional tuition, examination, and laboratory charges.",
+        image: "/assets/loans/education-purpose-tuition.webp",
+        alt: "College students studying together inside a university library"
+      },
+      {
+        title: "Study-Related Costs",
+        desc: "Hostel, books, equipment, and travel expenses where eligible.",
+        image: "/assets/loans/education-purpose-study-costs.webp",
+        alt: "Engineering student working in a technical laboratory"
+      },
+      {
+        title: "India & Abroad Studies",
+        desc: "Undergraduate, postgraduate, professional, and overseas programs.",
+        image: "/assets/loans/education-purpose-abroad.webp",
+        alt: "Student departing at an international airport for higher studies"
+      }
     ],
     purposesTa: [
-      { title: "கல்விக் கட்டணம்", desc: "கல்லூரி மற்றும் பல்கலைக்கழகப் பயிற்சி மற்றும் தேர்வுக் கட்டணங்கள்." },
-      { title: "கல்வி தொடர்பான செலவுகள்", desc: "விடுதி, புத்தகங்கள், உபகரணங்கள் மற்றும் தகுதியான பயணச் செலவுகள்." },
-      { title: "உள்நாடு & வெளிநாட்டுப் படிப்பு", desc: "இளங்கலை, முதுகலை மற்றும் வெளிநாட்டுப் பட்டப்படிப்புகள்." }
+      {
+        title: "கல்விக் கட்டணம்",
+        desc: "கல்லூரி மற்றும் பல்கலைக்கழகப் பயிற்சி மற்றும் தேர்வுக் கட்டணங்கள்.",
+        image: "/assets/loans/education-purpose-tuition.webp",
+        alt: "நூலகத்தில் இணைந்து படிக்கும் கல்லூரி மாணவர்கள்"
+      },
+      {
+        title: "கல்வி தொடர்பான செலவுகள்",
+        desc: "விடுதி, புத்தகங்கள், உபகரணங்கள் மற்றும் தகுதியான பயணச் செலவுகள்.",
+        image: "/assets/loans/education-purpose-study-costs.webp",
+        alt: "தொழில்நுட்ப ஆய்வகத்தில் பயிலும் பொறியியல் மாணவர்"
+      },
+      {
+        title: "உள்நாடு & வெளிநாட்டுப் படிப்பு",
+        desc: "இளங்கலை, முதுகலை மற்றும் வெளிநாட்டுப் பட்டப்படிப்புகள்.",
+        image: "/assets/loans/education-purpose-abroad.webp",
+        alt: "உயர்கல்விக்காகப் பயணம் செய்யும் மாணவி"
+      }
     ],
     whoCanApplyEn: [
       "Indian students with confirmed admission to recognized colleges or universities.",
@@ -301,6 +477,9 @@ export const loansData = [
     id: "business-loan",
     slug: "business-loan",
     accentColor: "#EFBA24",
+    headerImage: "/assets/loans/business-header.webp",
+    headerAltEn: "Small business owner standing inside his manufacturing workshop in Tamil Nadu",
+    headerAltTa: "தமிழ்நாட்டில் உள்ள சிறு தொழில் பணிமனையில் தொழில்முனைவோர்",
     titleEn: "Business Loan",
     titleTa: "தொழில் கடன் (Business Loan)",
     taglineEn: "Working capital, machinery/equipment & business expansion guidance",
@@ -311,14 +490,44 @@ export const loansData = [
     introEn: "Growing enterprises, women entrepreneurs, retailers, and MSMEs need clear guidance to match their capital needs with repayment capacity. J Finance Bench helps business owners evaluate working capital, equipment financing, and expansion options transparently.",
     introTa: "வளரும் நிறுவனங்கள், பெண் தொழில்முனைவோர், வியாபாரிகள் மற்றும் MSME-க்கள் தங்கள் திருப்பிச் செலுத்தும் திறனுக்கு ஏற்ப மூலதனத்தைத் திட்டமிட வேண்டும். நடைமுறை மூலதனம், உபகரணங்கள் மற்றும் தொழில் விரிவாக்கக் கடன் வாய்ப்புகளைப் புரிந்துகொள்ள இலவசமாக வழிகாட்டுகிறோம்.",
     purposesEn: [
-      { title: "Working Capital", desc: "Day-to-day inventory, raw materials, and cash-flow management." },
-      { title: "Equipment & Machinery", desc: "Purchasing tools, machinery, and productive business assets." },
-      { title: "Business Expansion", desc: "Opening new branches, scaling capacity, or upgrading premises." }
+      {
+        title: "Working Capital",
+        desc: "Day-to-day inventory, raw materials, and cash-flow management.",
+        image: "/assets/loans/business-purpose-working-capital.webp",
+        alt: "Retail shop owner managing daily inventory bills and laptop accounts"
+      },
+      {
+        title: "Equipment & Machinery",
+        desc: "Purchasing tools, machinery, and productive business assets.",
+        image: "/assets/loans/business-purpose-equipment.webp",
+        alt: "CNC industrial machinery inside a manufacturing enterprise"
+      },
+      {
+        title: "Business Expansion",
+        desc: "Opening new branches, scaling capacity, or upgrading premises.",
+        image: "/assets/loans/business-purpose-expansion.webp",
+        alt: "Growing enterprise team and workshop floor in Tamil Nadu"
+      }
     ],
     purposesTa: [
-      { title: "நடைமுறை மூலதனம் (Working Capital)", desc: "தினசரி சரக்கு, மூலப்பொருட்கள் மற்றும் பணப்புழக்க மேலாண்மை." },
-      { title: "இயந்திரங்கள் & உபகரணங்கள்", desc: "தொழில் இயந்திரங்கள் மற்றும் உற்பத்தி சொத்துக்கள் வாங்க." },
-      { title: "தொழில் விரிவாக்கம்", desc: "புதிய கிளை தொடங்குதல் அல்லது வணிகத் திறனை உயர்த்துதல்." }
+      {
+        title: "நடைமுறை மூலதனம் (Working Capital)",
+        desc: "தினசரி சரக்கு, மூலப்பொருட்கள் மற்றும் பணப்புழக்க மேலாண்மை.",
+        image: "/assets/loans/business-purpose-working-capital.webp",
+        alt: "கடையில் தினசரி கணக்குகள் மற்றும் சரக்கு மேலாண்மை"
+      },
+      {
+        title: "இயந்திரங்கள் & உபகரணங்கள்",
+        desc: "தொழில் இயந்திரங்கள் மற்றும் உற்பத்தி சொத்துக்கள் வாங்க.",
+        image: "/assets/loans/business-purpose-equipment.webp",
+        alt: "தொழிற்சாலை இயந்திரங்கள் மற்றும் உபகரணங்கள்"
+      },
+      {
+        title: "தொழில் விரிவாக்கம்",
+        desc: "புதிய கிளை தொடங்குதல் அல்லது வணிகத் திறனை உயர்த்துதல்.",
+        image: "/assets/loans/business-purpose-expansion.webp",
+        alt: "விரிவடையும் தொழில் நிறுவனமும் பணியாளர்களும்"
+      }
     ],
     whoCanApplyEn: [
       "Proprietorships, Partnerships, and Private Limited businesses.",
@@ -372,6 +581,9 @@ export const loansData = [
     id: "loan-against-property",
     slug: "loan-against-property",
     accentColor: "#22BF08",
+    headerImage: "/assets/loans/lap-header.webp",
+    headerAltEn: "Residential flats, land plot, and commercial storefront property in Tamil Nadu",
+    headerAltTa: "தமிழ்நாட்டில் உள்ள குடியிருப்பு பிளாட்டுகள், நிலம் மற்றும் வணிகச் சொத்துக்கள்",
     titleEn: "Loan Against Property",
     titleTa: "சொத்து ஈட்டுக் கடன் (Loan Against Property)",
     taglineEn: "Guidance for leveraging eligible flats, land, and acceptable property assets",
@@ -382,14 +594,44 @@ export const loansData = [
     introEn: "Property owners looking to unlock capital against eligible flats, land, or other acceptable property assets for business growth, asset creation, or major family commitments need clear guidance on valuation, legal title checks, and repayment obligations. J Finance Bench offers free consulting to help you evaluate suitable options responsibly.",
     introTa: "தகுதியான வீடு, பிளாட், நிலம் அல்லது பிற ஏற்கத்தக்க சொத்துக்களை அடிப்படையாகக் கொண்டு தொழில் வளர்ச்சி அல்லது பெரிய தேவைகளுக்குக் கடன் பெற விரும்புவோருக்கு, சொத்து மதிப்பீடு, சட்ட ஆவண சரிபார்ப்பு மற்றும் திருப்பிச் செலுத்தும் பொறுப்புகள் குறித்து இலவசமாக வழிகாட்டுகிறோம்.",
     purposesEn: [
-      { title: "Eligible Flats & Residential Houses", desc: "Unlocking value from self-occupied or rented residential property." },
-      { title: "Eligible Land & Plots", desc: "Financing against clear-title, marketable land where accepted by lenders." },
-      { title: "Commercial & Acceptable Assets", desc: "Using approved commercial or mixed-use property for long-term needs." }
+      {
+        title: "Eligible Flats & Residential Houses",
+        desc: "Unlocking value from self-occupied or rented residential property.",
+        image: "/assets/loans/lap-purpose-flats.webp",
+        alt: "Residential apartment street representing eligible flats for Loan Against Property"
+      },
+      {
+        title: "Eligible Land & Plots",
+        desc: "Financing against clear-title, marketable land where accepted by lenders.",
+        image: "/assets/loans/lap-purpose-land.webp",
+        alt: "Clear-title open land plot marked with boundary pillars"
+      },
+      {
+        title: "Commercial & Acceptable Assets",
+        desc: "Using approved commercial or mixed-use property for long-term needs.",
+        image: "/assets/loans/lap-purpose-commercial.webp",
+        alt: "Modern commercial building storefront acceptable as property collateral"
+      }
     ],
     purposesTa: [
-      { title: "தகுதியான பிளாட் & வீடுகள்", desc: "சொந்த குடியிருப்பு அல்லது வாடகை வீட்டின் மீது நீண்ட கால நிதி திட்டமிடல்." },
-      { title: "தகுதியான நிலம் & மனைகள்", desc: "தெளிவான உரிமை ஆவணங்கள் கொண்ட நிலங்களின் மீது வங்கி விதிமுறைப்படி கடன்." },
-      { title: "வணிக & ஏற்கத்தக்க சொத்துக்கள்", desc: "அங்கீகரிக்கப்பட்ட வணிகச் சொத்துக்கள் மூலம் பெரிய தேவைகளை நிறைவேற்ற." }
+      {
+        title: "தகுதியான பிளாட் & வீடுகள்",
+        desc: "சொந்த குடியிருப்பு அல்லது வாடகை வீட்டின் மீது நீண்ட கால நிதி திட்டமிடல்.",
+        image: "/assets/loans/lap-purpose-flats.webp",
+        alt: "தகுதியான அடுக்குமாடி குடியிருப்பு பிளாட்டுகள்"
+      },
+      {
+        title: "தகுதியான நிலம் & மனைகள்",
+        desc: "தெளிவான உரிமை ஆவணங்கள் கொண்ட நிலங்களின் மீது வங்கி விதிமுறைப்படி கடன்.",
+        image: "/assets/loans/lap-purpose-land.webp",
+        alt: "தெளிவான உரிமை கொண்ட நிலம் மற்றும் மனை"
+      },
+      {
+        title: "வணிக & ஏற்கத்தக்க சொத்துக்கள்",
+        desc: "அங்கீகரிக்கப்பட்ட வணிகச் சொத்துக்கள் மூலம் பெரிய தேவைகளை நிறைவேற்ற.",
+        image: "/assets/loans/lap-purpose-commercial.webp",
+        alt: "அங்கீகரிக்கப்பட்ட வணிகக் கட்டிடச் சொத்து"
+      }
     ],
     whoCanApplyEn: [
       "Salaried or self-employed individuals owning clear-title, unencumbered property.",
