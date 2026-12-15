@@ -22,14 +22,14 @@ import { updateFaqSchema } from '../utils/seo';
 
 function LoanHeaderBanner({ loan, currentLang }) {
   return (
-    <div className="w-full h-52 sm:h-72 lg:h-80 rounded-2xl border border-slate-200/80 overflow-hidden relative bg-slate-100">
+    <div className="w-full max-w-4xl mx-auto aspect-video rounded-2xl border border-slate-200/80 overflow-hidden relative bg-slate-100">
       <img
         src={loan.headerImage}
         alt={currentLang === 'ta' ? loan.headerAltTa : loan.headerAltEn}
-        className="w-full h-full object-cover object-center"
+        className="w-full h-full object-cover object-top"
         loading="eager"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/70 via-[#0B132B]/15 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/70 via-[#0B132B]/10 to-transparent" />
       <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 flex flex-wrap items-end justify-between gap-2 text-white">
         <div>
           <span className="inline-block text-[10px] sm:text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/25 mb-1.5">
@@ -198,12 +198,14 @@ export default function LoansPage({
                 className="rounded-2xl bg-slate-50 border border-slate-200/80 overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow"
               >
                 {purpose.image && (
-                  <div className="w-full h-44 bg-slate-200 overflow-hidden">
+                  <div className="w-full aspect-[16/7] bg-slate-100 overflow-hidden">
                     <img
                       src={purpose.image}
                       alt={purpose.alt || purpose.title}
                       loading="lazy"
-                      className="w-full h-full object-cover object-center"
+                      className={`w-full h-full object-cover ${
+                        currentLoan.id === 'vehicle-loan' ? 'object-center' : 'object-top'
+                      }`}
                     />
                   </div>
                 )}
